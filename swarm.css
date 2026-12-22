@@ -5,6 +5,6 @@
 .agent:after{content:"";position:absolute;right:100%;width:70px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .builders{position:absolute;left:0;right:0;pointer-events:none;z-index:1;overflow:clip;overflow-clip-margin:18px}
 .builders .agent{font-size:10px}
-.waiting-build{opacity:.14}
+.waiting-build{opacity:.55}
 .waiting-build:focus-within{opacity:1}
 @media(max-width:850px){.agent,.builders .agent{font-size:9px}}

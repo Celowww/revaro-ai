@@ -312,7 +312,7 @@ function buildView(manual=false){
     '#tabs,.desk>.line,#content>h1,.profile-banner,.growth .figure,.leaders,#content>details,#content>h2,.post-list>div>details,.video-pair>article,.activity,.video-alert,#content>.tools,#content>p,.compact-period':
     '.intro small,.intro h1,.intro p,.wave,#login h2,#login label,#login button';
   const names=['Grid','Type','Stats','Signal','Data','Metrics','Chart','Pulse'];
-  const colors=['#edcd9c','#8adccd','#b9acff','#87c7ff'];
+  const colors=['#92a2ff','#ff72bf','#c6acff','#b3c4ff'];
   const parts=new Map();
   document.querySelectorAll(selector).forEach((el,i)=>{
     parts.set(el,{name:names[i%8],delay:inside?(i%4)*85:i*115,color:colors[i%4]});

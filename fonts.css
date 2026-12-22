@@ -1,0 +1,7 @@
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(fonts/Unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+ --void:#06070a;--panel:#0e1118;--pearl:#f5f7ff;--fog:#aeb6c2;
+ --cobalt:#3d5afe;--magenta:#ff2fa3;--amber:#ff8a1e;
+ --display:Unbounded,Inter,Arial,sans-serif;
+}

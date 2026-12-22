@@ -15,20 +15,20 @@ function complete(el){
 function reveal(el,rect){
   const {name,delay,color}=targets.get(el);
   const large=el.matches('article,canvas,.orbits,.profile-banner,.wave,.figure');
-  const duration=(large?1400:900)*1.08;
+  const duration=large?760:520;
   const layer=document.createElement('div');
   layer.className='builders';
   layer.setAttribute('aria-hidden','true');
   layer.style.top=rect.top+scrollY+'px';
   layer.style.height=rect.height+'px';
   document.body.append(layer);
-  const timing={duration,delay:delay*1.08,fill:'both',easing:'cubic-bezier(.22,.55,.3,1)'};
+  const timing={duration,delay:Math.min(delay,160),fill:'both',easing:'cubic-bezier(.22,.55,.3,1)'};
   const cover=el.animate([
     {clipPath:large?'inset(0 0 100% 0)':'inset(0 100% 0 0)',opacity:.08},
     {clipPath:'inset(-2px)',opacity:1}
   ],timing);
   const animations=[cover];
-  const agents=large?[[name,color],['Light','#edcd9c']]:[[name,color]];
+  const agents=large?[[name,color],['Light','#92a2ff']]:[[name,color]];
   agents.forEach(([title,tone],i)=>{
     const node=document.createElement('div');
     node.className='agent';node.style.setProperty('--tone',tone);
@@ -68,7 +68,7 @@ function expose(e){
 }
 function check(){
   raf=null;
-  const edge=innerHeight*.66;
+  const edge=innerHeight*.94;
   const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
   const todo=[];
   for(const el of waiting){

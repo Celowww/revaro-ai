@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>REVARO AI — нейросети на практике</title>
 <meta name="description" content="Никита тестирует ИИ-инструменты на реальных задачах. Короткие разборы, автоматизация и готовые промпты REVARO AI.">
 <link rel="icon" href="account/ai.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="swarm.css?v=6">
-<script defer src="swarm.js?v=6"></script>
-<script defer src="main.js?v=7"></script>
+<link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="swarm.css?v=8">
+<script defer src="swarm.js?v=8"></script>
+<script defer src="main.js?v=8"></script>
 </head>
 <body>
 <header><nav>
@@ -29,10 +29,10 @@
 <h1>REVARO <em>AI</em></h1>
 <h2>Нейросети на практике</h2>
 <p>Тестирую ИИ на реальных задачах. Показываю, как собрать сайт, смонтировать ролик и поручить рутину агентам.</p>
-<div class="actions"><a class="gold" href="#lab">Лаборатория</a><a href="#prompts">Промпты</a></div>
+<div class="actions"><a class="primary" href="#lab">Лаборатория</a><a href="#prompts">Промпты</a></div>
 </div>
 <figure>
-<canvas tabindex="0" aria-label="Объёмная фигура из золотых нитей. Вращайте перетаскиванием или клавишами со стрелками"></canvas>
+<canvas tabindex="0" aria-label="Объёмная фигура из светящихся нитей. Вращайте перетаскиванием или клавишами со стрелками"></canvas>
 <figcaption><button id="pause" aria-label="Остановить вращение">Ⅱ</button><output>01 / 03　Узел</output><button id="next" aria-label="Следующая фигура">Сменить</button></figcaption>
 </figure>
 </section>
@@ -49,10 +49,10 @@
 </div></section>
 <section id="lab" class="split">
 <div><div class="tag">Лаборатория</div><h2>Собери первый экран</h2>
-<p>Выбери размер роя и темп. Затем запусти сборку и посмотри, как агенты создают заголовок, кнопки и золотой узел.</p>
+<p>Выбери размер роя и темп. Затем запусти сборку и посмотри, как агенты создают заголовок, кнопки и объёмный узел.</p>
 <label>Агенты <output for="count">13</output><input id="count" type="range" min="4" max="13" value="13"></label>
 <label>Темп сборки <output for="speed">1×</output><input id="speed" type="range" min="0.5" max="2" step="0.1" value="1"></label>
-<div class="actions"><button class="gold" id="launch">Запустить сборку</button><button id="reset">Сбросить</button></div>
+<div class="actions"><button class="primary" id="launch">Запустить сборку</button><button id="reset">Сбросить</button></div>
 </div><canvas tabindex="0" aria-label="Модель связей агентов. Вращайте мышью или клавиатурой"></canvas>
 </section>
 <section id="social" class="split"><div><div class="tag">Соцсети</div><h2>REVARO в сети</h2>
@@ -76,5 +76,5 @@
 <div class="bottom">© 2026 REVARO AI <button id="motion">Остановить анимацию</button><a href="#top">Наверх</a></div>
 </footer>
 </main>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3 id="title"></h3><p></p><button class="gold" id="copy" aria-live="polite">Скопировать</button></dialog>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3 id="title"></h3><p></p><button class="primary" id="copy" aria-live="polite">Скопировать</button></dialog>
 </body></html>
