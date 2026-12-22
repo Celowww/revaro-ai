@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>REVARO AI — нейросети на практике</title>
+<meta name="description" content="Никита тестирует ИИ-инструменты на реальных задачах. Короткие разборы, автоматизация и готовые промпты REVARO AI.">
+<link rel="icon" href="account/ai.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="swarm.css?v=6">
+<script defer src="swarm.js?v=6"></script>
+<script defer src="main.js?v=7"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#top" aria-label="REVARO AI · Наверх"><i></i>REVARO <em>AI</em></a>
+<div class="links" id="links"><a href="#about">О канале</a><a href="#prompts">Промпты</a><a href="#lab">Лаборатория</a><a href="#social">Соцсети</a></div>
+<button id="replay">Повторить сборку</button>
+<button id="menu" aria-controls="links" aria-expanded="false">Меню</button>
+</nav></header>
+<main>
+<section id="about">
+<div class="intro">
+<div class="tag">Авторский канал Никиты</div>
+<h1>REVARO <em>AI</em></h1>
+<h2>Нейросети на практике</h2>
+<p>Тестирую ИИ на реальных задачах. Показываю, как собрать сайт, смонтировать ролик и поручить рутину агентам.</p>
+<div class="actions"><a class="gold" href="#lab">Лаборатория</a><a href="#prompts">Промпты</a></div>
+</div>
+<figure>
+<canvas tabindex="0" aria-label="Объёмная фигура из золотых нитей. Вращайте перетаскиванием или клавишами со стрелками"></canvas>
+<figcaption><button id="pause" aria-label="Остановить вращение">Ⅱ</button><output>01 / 03　Узел</output><button id="next" aria-label="Следующая фигура">Сменить</button></figcaption>
+</figure>
+</section>
+<section id="prompts">
+<div class="tag">Библиотека</div>
+<h2>Готовые промпты</h2>
+<div class="cards">
+<article><canvas tabindex="0" aria-label="Плёнка. Вращайте мышью или клавиатурой"></canvas><small>01　/　ТЕКСТ</small><h3>Сценарий для Shorts</h3><p>Из одной идеи в покадровый план на 30 секунд.</p><button>Открыть промпт</button>
+<template>Моя тема — [тема]. Зритель — [для кого ролик]. Напиши сценарий вертикального видео на 30 секунд. Начни с кадра, в котором уже виден результат. Покажи три действия, которые к нему привели. Для каждого укажи время, реплику и то, что зритель увидит на экране. Не придумывай факты и цифры. Заверши одним конкретным советом. Проверь, что весь текст можно произнести за 30 секунд.</template></article>
+<article><canvas tabindex="0" aria-label="Слои макета. Вращайте мышью или клавиатурой"></canvas><small>02　/　ДИЗАЙН</small><h3>Прототип сайта</h3><p>От описания проекта до первой версии в браузере.</p><button>Открыть промпт</button>
+<template>Собери одностраничный сайт для [проект]. Посетитель — [аудитория]. Главное действие — [цель]. Предложи три варианта первого экрана, кратко объясни выбор лучшего и реализуй его в одном HTML-файле со встроенными CSS и JavaScript. Продумай навигацию с клавиатуры и адаптацию под экран шириной 375 пикселей. Используй только предоставленные факты. Отметь места, куда нужно вставить мои материалы.</template></article>
+<article><canvas tabindex="0" aria-label="Цепочка действий. Вращайте мышью или клавиатурой"></canvas><small>03　/　АГЕНТЫ</small><h3>Разбор рутины</h3><p>Какие шаги можно доверить агенту и что проверить самому.</p><button>Открыть промпт</button>
+<template>Я регулярно выполняю задачу [описание]. Вот как я делаю это сейчас — [шаги]. Спроси, каких данных не хватает. Раздели процесс на шаги и для каждого укажи входные данные, ожидаемый результат и способ проверки. Выбери один повторяющийся шаг для автоматизации. Подготовь инструкцию для агента и тест на вымышленных данных. Отдельно отметь действия, для которых нужно моё подтверждение. Ничего не отправляй и не меняй.</template></article>
+</div></section>
+<section id="lab" class="split">
+<div><div class="tag">Лаборатория</div><h2>Собери первый экран</h2>
+<p>Выбери размер роя и темп. Затем запусти сборку и посмотри, как агенты создают заголовок, кнопки и золотой узел.</p>
+<label>Агенты <output for="count">13</output><input id="count" type="range" min="4" max="13" value="13"></label>
+<label>Темп сборки <output for="speed">1×</output><input id="speed" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+<div class="actions"><button class="gold" id="launch">Запустить сборку</button><button id="reset">Сбросить</button></div>
+</div><canvas tabindex="0" aria-label="Модель связей агентов. Вращайте мышью или клавиатурой"></canvas>
+</section>
+<section id="social" class="split"><div><div class="tag">Соцсети</div><h2>REVARO в сети</h2>
+<div class="cards">
+<a href="https://www.youtube.com/@revaroai"><img src="account/youtube.svg" alt="">YouTube <small>@revaroai</small></a>
+<a href="https://t.me/revaroai"><img src="account/telegram.svg" alt="">Telegram <small>@revaroai</small></a>
+<a href="https://www.instagram.com/revaro.ai/"><img src="account/instagram.svg" alt="">Instagram <small>@revaro.ai</small></a>
+</div></div>
+<div class="orbits">
+<canvas tabindex="0" aria-label="Орбиты каналов. Вращайте мышью или клавиатурой"></canvas>
+<img class="core" src="account/ai.jpg" alt="REVARO AI" width="100" height="100">
+</div></section>
+<footer>
+<div class="columns">
+<div><a class="brand" href="#top" aria-label="REVARO AI · Наверх"><i></i>REVARO <em>AI</em></a><p>Канал Никиты о нейросетях,
+дизайне и автоматизации.</p></div>
+<div><small>На сайте</small><a href="#about">О канале</a><a href="#prompts">Промпты</a><a href="#lab">Лаборатория</a><a href="#social">Соцсети</a></div>
+<div><small>Проекты</small><a href="https://celowww.github.io/portfolio/">Портфолио Никиты</a><a href="https://celowww.github.io/revaro/">REVARO Cars</a></div>
+<div><small>Связаться</small><a href="https://t.me/celowwww">@celowwww</a></div>
+</div>
+<div class="bottom">© 2026 REVARO AI <button id="motion">Остановить анимацию</button><a href="#top">Наверх</a></div>
+</footer>
+</main>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3 id="title"></h3><p></p><button class="gold" id="copy" aria-live="polite">Скопировать</button></dialog>
+</body></html>
