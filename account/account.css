@@ -493,7 +493,8 @@ main{max-width:1270px}
   header{gap:10px;padding:7px 12px;height:54px;margin:12px auto;font-size:13px}
   header .brand{font-size:14px}
   header button{font-size:12px;padding:6px 9px}
-  #tabs{display:grid;grid-template-columns:auto auto auto;gap:2px;max-width:100%}
+  #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:100%;mask-image:none}
+  #tabs button:last-child{margin-right:0}
   #tabs button{justify-content:center;gap:4px;padding:8px 4px;font-size:clamp(11px,3.2vw,14px)}
   #tabs .icon{display:none}
 }

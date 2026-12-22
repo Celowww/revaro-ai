@@ -64,6 +64,7 @@ async function request(path, method='GET', body) {
   return response.json();
 }
 function closeSession() {
+  stopUsage?.();
   clearTimeout(expiry);
   token = data = expiresAt = null;
   generation++;
@@ -125,9 +126,8 @@ async function refresh() {
   if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))throw Error('Не удалось прочитать данные.');
   if(Date.now()>=expiresAt)return expireSession();
   const own=platforms(snapshot.aiOwn);
-  data={own,updated:Object.values(own).map(p=>p.at).filter(Boolean).sort().at(-1)};
+  data={own,usage:snapshot.usage,updated:Object.values(own).map(p=>p.at).filter(Boolean).sort().at(-1)};
   if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
-  $('sync').textContent=data.updated?'Обновлено '+when(data.updated):'Ждём первый замер';
   if($('workspace').hidden){
     login.hidden=$('entry').hidden=true;
     $('workspace').hidden=$('exit').hidden=false;
@@ -275,9 +275,99 @@ function overview() {
   }
   drawPosts();
 }
+let stopUsage;
+function remaining(ms){
+  if(ms<=0)return 'Ждём новый замер';
+  const m=Math.ceil(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+  return 'Через '+[d&&d+' д',h&&h+' ч',!d&&m%60&&m%60+' мин'].filter(Boolean).join(' ');
+}
+function usage(){
+  const box=el(content,'section');
+  el(box,'h2','Остаток лимитов и работа Mac');
+  const panel=el(box,'div');
+  const draw=()=>{
+    panel.replaceChildren();
+    const u=data.usage;
+    $('sync').textContent=u?.at?'Замер Mac · '+date(u.at):'Нет замера с Mac';
+    el(panel,'p','Mac проверяет лимиты раз в минуту. Кабинет обновляет данные каждые 30 секунд.');
+    if(u&&Date.now()-u.at>180000)el(panel,'p','Данные устарели. Проверь, что Mac в сети и не спит.','down');
+    const cards=el(panel,'div',null,'quota-grid');
+    for(const [title,service,theme] of [
+      ['Codex Main','OpenAI','mint'],
+      ['Codex Резерв','OpenAI','violet'],
+      ['Gemini · Резервная','Gemini для Mac','work'],
+      ['Gemini','Antigravity','blue'],
+      ['Claude / GPT','Antigravity','amber']
+    ]){
+      const name=service==='Antigravity'?'Antigravity · '+title:title;
+      const card=el(cards,'section',null,'quota-card '+theme);
+      el(card,'small',service==='Antigravity'?'Antigravity · Работа':service);
+      el(card,'h3',title);
+      const problem=u?.status?.[name]||u?.status?.[service];
+      if(problem){
+        el(card,'p',problem,'down');
+        continue;
+      }
+      for(const win of [300,10080]){
+        const row=el(card,'div',null,'quota');
+        el(row,'b',win===300?'Лимит на 5 часов':'Недельный лимит');
+        const record=Array.isArray(u?.rows) && u.rows.find(r=>Array.isArray(r)&&r[0]===name&&r[1]===win);
+        if(!Number.isFinite(record?.[2])){el(row,'span','Нет данных');continue}
+        const [,,raw,reset]=record;
+        const left=service==='OpenAI'?raw:Math.round(raw);
+        if(reset==null||reset>Date.now()){
+          el(row,'strong',format(left)+'%',left<=15?'down':'');
+          const meter=el(row,'progress');meter.max=100;meter.value=left;
+        }else el(row,'span','—');
+        if(reset==null){el(row,'p','Время сброса не указано');continue}
+        el(row,'p',remaining(reset-Date.now()),'countdown');
+        el(row,'p','Обновление лимита · '+date(reset));
+      }
+    }
+  };
+  draw();
+  el(box,'p','Лимиты поступают из открытых приложений Gemini и Antigravity на Mac. У каждого приложения свой аккаунт.');
+  const api=el(box,'div',null,'quota-card api');
+  el(api,'small','Google AI Studio');
+  el(api,'h3','Gemini API');
+  el(api,'p','Отдельная квота для проверок Режиссёра. Остаток доступен в проекте Google.');
+  const link=el(api,'a','Открыть лимиты');
+  link.href='https://aistudio.google.com/usage?tab=rate-limit';link.target='_blank';link.rel='noreferrer';
+  el(box,'h3','Работа на Mac');
+  el(box,'p','Задания выполняются по одному, до 30 запусков в час. Проверка очереди каждые 30 секунд. Mac должен быть в сети и не спать.');
+  el(box,'p','Для заданий Gemini и Antigravity оставь выбранное приложение открытым. Ответ появится в чате приложения и в истории кабинета.');
+  let loading=false, failed=false;
+  const tick=async()=>{
+    if(!box.isConnected||document.hidden||loading)return;
+    loading=true;
+    try{
+      const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now());
+      if(!box.isConnected||!data)return;
+      if(Date.now()>=expiresAt)return expireSession();
+      if(!latest.usage?.at)throw Error();
+      if(latest.usage.at>=(data.usage?.at||0))data.usage=latest.usage;
+      failed=false;
+    }catch{failed=true}
+    finally{loading=false}
+    if(!box.isConnected||!data)return;
+    draw();
+    if(failed)el(panel,'p','Не удалось обновить лимиты. Повтор через 30 секунд.','down');
+  };
+  if(!data.usage?.at || Date.now()-data.usage.at>30000)tick();
+  const usageTimer=setInterval(tick,30000);
+  document.addEventListener('visibilitychange',tick);
+  stopUsage=()=>{
+    clearInterval(usageTimer);
+    document.removeEventListener('visibilitychange',tick);
+    stopUsage=null;
+  };
+}
+
 function render() {
+  stopUsage?.();
   scene?.stop();scene=null;
-  const sections={'Обзор':overview,'Уведомления':notifications,'Сравнение':compare};
+  $('sync').textContent=data.updated?'Обновлено '+when(data.updated):'Ждём первый замер';
+  const sections={'Обзор':overview,'Уведомления':notifications,'Сравнение':compare,'AI-агенты':usage};
   $('tabs').replaceChildren();
   const unread=activity().filter(e=>e.end.x>readAt).length;
   for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{if(active!==name){active=name;window.scrollTo(0,0);render()}},active===name).prepend(glyph(name));

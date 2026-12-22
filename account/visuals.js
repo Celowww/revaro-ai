@@ -2,6 +2,7 @@
 function glyph(name){
   const paths={
     'Обзор':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    'AI-агенты':'M3 17a10 10 0 0 1 18 0H3z M12 14l4-5 M6 13h1 M12 7v1 M17 13h1',
     'Задания':'M9 5H4v16h16V5h-5 M9 3h6v4H9z M8 14l3 3 5-6',
     'Уведомления':'M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3z M10 21h4',
     'Сравнение':'M3 20h18 M5 16V9h5v7 M14 16V4h5v12',
