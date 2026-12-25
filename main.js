@@ -49,9 +49,27 @@ function updatePromptUrl(slug){
     history.replaceState(null,'',url.pathname+url.search+url.hash);
   }catch{}
 }
+function promptStoreKey(slug){return 'revaro-ai.prompt.'+(slug||'');}
+function loadPromptValues(slug){
+  if(!slug)return {};
+  try{return JSON.parse(localStorage.getItem(promptStoreKey(slug))||'{}')||{};}catch{return {};}
+}
+function savePromptValues(slug){
+  if(!slug)return;
+  try{
+    const obj={};
+    for(const {key,input} of fieldInputs){
+      const v=input.value.trim();
+      if(v)obj[key]=v;
+    }
+    if(Object.keys(obj).length)localStorage.setItem(promptStoreKey(slug),JSON.stringify(obj));
+    else localStorage.removeItem(promptStoreKey(slug));
+  }catch{}
+}
 function openPromptCard(card,{updateUrl=true}={}){
   if(!card)return;
   activePromptSlug=card.dataset.prompt||'';
+  const saved=loadPromptValues(activePromptSlug);
   dialog.querySelector('h3').textContent=card.querySelector('h3').textContent;
   rawTemplate=card.querySelector('template').content.textContent;
   promptFields.replaceChildren();
@@ -70,9 +88,11 @@ function openPromptCard(card,{updateUrl=true}={}){
     input.type='text';
     input.placeholder=key;
     input.autocomplete='off';
+    if(saved[key])input.value=saved[key];
     input.oninput=()=>{
       copy.textContent='Скопировать';
       renderPromptPreview();
+      savePromptValues(activePromptSlug);
     };
     label.append(span,input);
     promptFields.append(label);
@@ -83,6 +103,7 @@ function openPromptCard(card,{updateUrl=true}={}){
   if(copyPromptLink)copyPromptLink.textContent='Ссылка на промпт';
   renderPromptPreview();
   if(updateUrl&&activePromptSlug)updatePromptUrl(activePromptSlug);
+  window.revaroTrack?.('prompt_open',activePromptSlug||'prompt');
   if(!dialog.open)dialog.showModal();
 }
 for(const card of document.querySelectorAll('#prompts article')){
@@ -112,12 +133,14 @@ if(resetPrompt){
     for(const {input} of fieldInputs)input.value='';
     copy.textContent='Скопировать';
     renderPromptPreview();
+    savePromptValues(activePromptSlug);
   };
 }
 copy.onclick=async()=>{
   try{
     await navigator.clipboard.writeText(assembledText||promptText.textContent);
     copy.textContent='Скопировано ✓';
+    window.revaroTrack?.('prompt_copy',activePromptSlug||'prompt');
   }catch{
     const range=document.createRange();
     range.selectNodeContents(promptText);

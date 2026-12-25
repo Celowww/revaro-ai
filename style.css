@@ -177,3 +177,28 @@ header .brand { touch-action: manipulation; -webkit-user-select: none; user-sele
  .prompt-filters button{padding:0 14px;font-size:13px}
  .dialog-actions button{flex:1 1 auto;min-height:44px;justify-content:center}
 }
+
+/* Expandable case details & ROI calculator */
+.case-more{margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+.case-more summary{cursor:pointer;list-style:none;font:600 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding:6px 0;user-select:none}
+.case-more summary::-webkit-details-marker{display:none}
+.case-more summary:hover{color:#fff}
+.case-more ul{margin:8px 0 4px;padding-left:18px;color:var(--fog);font-size:13.5px;line-height:1.55;display:grid;gap:6px}
+.case-more b{color:#fff;font-weight:600}
+
+.roi-box{margin-top:24px;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(130deg,#111727,var(--panel))}
+.roi-head h3{margin:10px 0 0;font-size:clamp(22px,2.8vw,30px)}
+.roi-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:22px;align-items:center}
+.roi-controls{display:grid;gap:18px}
+.roi-controls label{display:flex;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--fog)}
+.roi-controls output{margin-left:auto;font:600 13px ui-monospace,monospace;color:#fff}
+.roi-results{display:grid;gap:12px}
+.roi-results div{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:#070a12;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.roi-results span{font-size:13px;color:var(--fog)}
+.roi-results strong{font:700 22px var(--display);color:#fff;white-space:nowrap}
+.roi-results strong.roi-accent{color:#8fa3ff}
+@media(max-width:850px){
+ .roi-box{padding:20px}
+ .roi-grid{grid-template-columns:1fr;gap:18px}
+ .roi-results strong{font-size:19px}
+}

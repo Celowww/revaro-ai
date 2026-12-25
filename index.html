@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07090f">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>REVARO AI — нейросети на практике</title>
 <meta name="description" content="Никита тестирует ИИ-инструменты на реальных задачах. Короткие разборы, автоматизация и готовые промпты REVARO AI.">
 <link rel="canonical" href="https://celowww.github.io/revaro-ai/">
@@ -31,10 +31,12 @@
 <link rel="icon" href="assets/ai.jpg">
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="swarm.css?v=9">
 <script defer src="swarm.js?v=9"></script>
-<script defer src="main.js?v=12"></script>
+<script defer src="main.js?v=13"></script>
+<script defer src="extra.js?v=1"></script>
+<script defer src="track.js?v=1"></script>
 </head>
 <body>
 <header><nav>
@@ -79,34 +81,73 @@
 <template>Мне нужно автоматически собирать метрики из [список площадок/API] каждые [интервал]. Спроектируй простую схему без лишних серверов: таблицы хранения, защиту от дублей и перегрузки лимитов API, сжатие старых точек и правило уведомлений только при реальном скачке или ошибке сбора. Укажи, где хранить секреты, какие ошибки логировать и как проверять, что расписание живо. Разбей запуск на 3 маленьких шага с проверкой после каждого.</template></article>
 <article data-cat="video" data-prompt="video-precheck"><canvas data-scene="frame" tabindex="0" aria-label="Кадр и рамка. Вращайте мышью или клавиатурой"></canvas><small>06　/　ВИДЕО</small><h3>Проверка ролика до выхода</h3><p>Чек-лист по хуку, звуку, кадрам и контрасту обложки.</p><button>Открыть промпт</button>
 <template>Проверь мой готовый короткий ролик перед публикацией. Тема — [тема], длительность — [сек], площадка — [Reels/Shorts/TikTok]. Пройдись по 5 пунктам: 1) понятен ли результат в первые 1,5 секунды без звука; 2) нет ли пауз, воды и лишних слов в репликах; 3) читается ли текст с экрана и не попадает ли он под интерфейс площадки; 4) ровный ли баланс голоса и фонового звука; 5) зацепит ли первый кадр на обложке в маленьком размере. Верни список конкретных правок с таймкодами.</template></article>
+<article data-cat="video" data-prompt="repurpose-thread"><canvas data-scene="film" tabindex="0" aria-label="Разбор ролика. Вращайте мышью или клавиатурой"></canvas><small>07　/　КОНТЕНТ</small><h3>Из ролика в пост и Threads</h3><p>Переупаковать один выпуск в 3 формата без потери смысла.</p><button>Открыть промпт</button>
+<template>Вот транскрипт моего ролика: [текст]. Сделай из него 3 публикации под [аудитория]: 1) короткий пост для Telegram до 700 знаков с конкретной пользой и без воды; 2) ветку из 4 коротких постов для Threads с сильным первым тезисом; 3) 3 варианта заголовка для обложки до 4 слов. Сохраняй только факты из транскрипта, не добавляй выдуманные цифры и клише.</template></article>
+<article data-cat="web" data-prompt="seo-pack"><canvas data-scene="grid" tabindex="0" aria-label="SEO-структура. Вращайте мышью или клавиатурой"></canvas><small>08　/　SEO</small><h3>SEO и OpenGraph пакет</h3><p>Собрать title, description, JSON-LD и превью под любую страницу.</p><button>Открыть промпт</button>
+<template>Подготовь SEO-пакет для страницы [название проекта]. Ссылка — [URL]. Главный запрос — [запрос]. Верни: 1) title до 60 символов и description до 155; 2) короткие og:title и og:description для Telegram; 3) валидный JSON-LD (WebSite/Product/Person); 4) текст для robots.txt и sitemap.xml. Без переспама ключевыми словами.</template></article>
+<article data-cat="agents" data-prompt="bug-triage"><canvas data-scene="chain" tabindex="0" aria-label="Разбор ошибки. Вращайте мышью или клавиатурой"></canvas><small>09　/　ОТЛАДКА</small><h3>Поиск причины бага без угадывания</h3><p>Строгий промпт для агента, чтобы чинил корень проблемы.</p><button>Открыть промпт</button>
+<template>В проекте [проект] возникла проблема: [симптом]. Шаги воспроизведения: [шаги]. Не меняй код сразу. Сначала найди корневую причину по логам и исходникам, проверь 2–3 гипотезы и покажи доказательства. Затем предложи минимальное точечное исправление, перечисли риск побочных эффектов и составь короткий чек-лист проверки после правки.</template></article>
+<article data-cat="web" data-prompt="mobile-fix"><canvas data-scene="layers" tabindex="0" aria-label="Мобильный макет. Вращайте мышью или клавиатурой"></canvas><small>10　/　АДАПТИВ</small><h3>Доводка сайта под 375–390 px</h3><p>Убрать горизонтальный скролл, мелкие кнопки и сжатые карточки.</p><button>Открыть промпт</button>
+<template>Проверь CSS и вёрстку страницы [страница] на ширине 375 и 390 пикселей. Найди: 1) элементы, вызывающие горизонтальный скролл; 2) кнопки и ссылки ниже 44px; 3) тексты, которые слипаются или обрезаются; 4) тяжёлые блоки без lazy-load или сдвигающие макет. Дай точные CSS-правки только внутри нужных медиазапросов, не ломая десктопную версию.</template></article>
+<article data-cat="agents" data-prompt="weekly-digest"><canvas data-scene="pulse" tabindex="0" aria-label="Сводка недели. Вращайте мышью или клавиатурой"></canvas><small>11　/　АНАЛИТИКА</small><h3>Сводка недели из сырых таблиц</h3><p>Превратить выгрузку цифр в 5 решений на следующую неделю.</p><button>Открыть промпт</button>
+<template>Вот статистика моих проектов за неделю: [данные]. Ниша — [ниша]. Составь короткий отчёт на 1 экран: 1) 3 главных факта (только по цифрам); 2) что выстрелило и почему; 3) что просело и требует проверки; 4) 3 конкретных эксперимента на следующую неделю с понятной метрикой успеха. Без общих советов.</template></article>
+<article data-cat="video" data-prompt="cover-prompt"><canvas data-scene="frame" tabindex="0" aria-label="Обложка ролика. Вращайте мышью или клавиатурой"></canvas><small>12　/　ОБЛОЖКА</small><h3>Концепция обложки для Shorts/Reels</h3><p>3 контрастных идеи первого кадра, которые читаются в миниатюре.</p><button>Открыть промпт</button>
+<template>Придумай 3 концепции обложки для ролика на тему [тема]. Объект в кадре — [объект]. Цель — чтобы суть считывалась за 0,5 секунды в маленькой превьюшке на телефоне. Для каждого варианта укажи: композицию, 2–3 слова крупного текста, контрастный цветовой акцент и что убрать из фона, чтобы не было визуального шума.</template></article>
 </div></section>
 <section id="cases">
 <div class="tag">На практике</div>
 <h2>Собрано и работает сейчас</h2>
 <p class="cases-lead">Не теория и не демки — живые инструменты, на которых работают мои каналы каждый день.</p>
 <div class="cases-grid">
-<article class="case-card">
+<article class="case-card" data-case="supabase-metrics">
 <small>01　/　SUPABASE · CRON</small>
 <h3>Облачный сбор метрик 5 площадок</h3>
 <p>Edge Function и pg_cron опрашивают YouTube, TikTok, Instagram, Threads и Telegram каждые 15 минут. История сжимается ночью, а Web Push на iPhone приходит только при росте или ошибке — без включённого Mac.</p>
+<details class="case-more"><summary>Схема и результат</summary>
+<ul><li><b>Поток:</b> pg_cron (15 мин) → Edge Function → Postgres (RLS owner-only) → Web Push.</li><li><b>До / После:</b> ручной обход 5 приложений → автосбор 24/7 и 0 пропусков при закрытом ноутбуке.</li><li><b>Хранение:</b> ночное сжатие точек старше 7/30 дней держит базу в пределах бесплатного тарифа.</li></ul>
+</details>
 <div class="case-chips"><span>Supabase</span><span>pg_cron</span><span>Web Push</span></div>
 </article>
-<article class="case-card">
+<article class="case-card" data-case="owner-pwa">
 <small>02　/　PWA · IPHONE</small>
 <h3>Единый кабинет для Авто и AI</h3>
 <p>Закрытое веб-приложение с переключением каналов, графиками динамики и скорости набора просмотров, черновиками сценариев, очередью ИИ-агентов и строгой изоляцией через RLS и CSP.</p>
+<details class="case-more"><summary>Схема и результат</summary>
+<ul><li><b>Поток:</b> iPhone PWA → Supabase Auth + RPC → мгновенный старт из локального снимка.</li><li><b>До / После:</b> разрозненные таблицы и чаты → один экран с уведомлениями, темпом и лимитами API.</li><li><b>Безопасность:</b> строгий CSP, zero secrets в Git и owner-only RLS на всех таблицах.</li></ul>
+</details>
 <div class="case-chips"><span>PWA</span><span>RLS</span><span>CSP</span></div>
 </article>
-<article class="case-card">
+<article class="case-card" data-case="remotion-pipeline">
 <small>03　/　REMOTION · 60 FPS</small>
 <h3>Кодовый монтаж и автопостинг</h3>
 <p>Сборка вертикальных роликов 4K/60 FPS в коде, программный рендер обложек 2× Retina и автоматическая публикация через 5 официальных API с проверкой кадров и лимитов.</p>
+<details class="case-more"><summary>Схема и результат</summary>
+<ul><li><b>Поток:</b> сценарий → сборка сцен в коде → проверка кадров → обложки 2× → 5 площадок.</li><li><b>До / После:</b> ручной монтаж каждого ролика → воспроизводимый шаблон с единым стилем и звуком.</li><li><b>Контроль:</b> каждый API изолирован, сбои и лимиты сразу видны в кабинете.</li></ul>
+</details>
 <div class="case-chips"><span>Remotion</span><span>Python</span><span>5 API</span></div>
 </article>
 </div>
+<div class="roi-box" id="roiCalc">
+  <div class="roi-head">
+    <div class="tag">Калькулятор окупаемости</div>
+    <h3>Сколько времени съедает рутина</h3>
+  </div>
+  <div class="roi-grid">
+    <div class="roi-controls">
+      <label><span>Рутина в неделю</span><output>10 ч/нед</output><input id="roiHours" type="range" min="2" max="40" step="1" value="10"></label>
+      <label><span>Стоимость часа</span><output>1 500 ₽/ч</output><input id="roiRate" type="range" min="500" max="8000" step="250" value="1500"></label>
+      <label><span>Доля автоматизации</span><output>60%</output><input id="roiPct" type="range" min="20" max="90" step="5" value="60"></label>
+    </div>
+    <div class="roi-results">
+      <div><span>Освободится в месяц</span><strong id="roiOutHours">26 ч</strong></div>
+      <div><span>Экономия в месяц</span><strong id="roiOutMonth" class="roi-accent">39 000 ₽</strong></div>
+      <div><span>Экономия в год</span><strong id="roiOutYear">468 000 ₽</strong></div>
+    </div>
+  </div>
+</div>
 <div class="actions cases-cta">
-<a class="primary" href="https://t.me/revaroai">Разборы в Telegram @revaroai</a>
-<a href="https://t.me/celowwww">Обсудить автоматизацию</a>
+<a class="primary" id="roiCta" href="https://t.me/celowwww">Обсудить автоматизацию</a>
+<a href="https://t.me/revaroai">Разборы в Telegram @revaroai</a>
 </div>
 </section>
 <section id="lab" class="split">
