@@ -2,7 +2,7 @@
 const dialog=document.querySelector('dialog');
 const copy=document.querySelector('#copy');
 const promptText=dialog.querySelector('p');
-for(const card of document.querySelectorAll('article')){
+for(const card of document.querySelectorAll('#prompts article')){
   card.querySelector('button').onclick=()=>{
     dialog.querySelector('h3').textContent=card.querySelector('h3').textContent;
     promptText.textContent=card.querySelector('template').content.textContent;
@@ -166,17 +166,22 @@ const updateLabels=()=>{
   speed.previousElementSibling.textContent=speed.value.replace('.',',')+'×';
 };
 updateLabels();
-const views=[...document.querySelectorAll('article canvas,.split canvas')];
+const views=[...document.querySelectorAll('#prompts article canvas,.split canvas,.orbits canvas')];
+const sceneKinds=views.map(node=>node.dataset.scene||(node.closest('#lab')?'lab':'orbits'));
+const labIndex=sceneKinds.indexOf('lab');
+const orbitsIndex=sceneKinds.indexOf('orbits');
 const visibleViews=new Set();
 let sceneFrame,previous=0,highlight=-1;
 const scenes=views.map((node,id)=>{
+  const kind=sceneKinds[id];
   const c=node.getContext('2d');
   let yaw=.42,tilt=.38,time=0;
   let labNodes=[],size=0;
   const orbitColors=['#ff857c','#82d7ff','#ff94bf'];
   function paint(dt=0){
-    time+=dt*(id===3?Number(speed.value):1);
+    time+=dt*(kind==='lab'?Number(speed.value):1);
     const w=node.width,h=node.height;
+    if(!w||!h)return;
     c.clearRect(0,0,w,h);
     const scale=h/5;
     c.setTransform(scale,0,0,scale,w/2,h/2);
@@ -198,7 +203,7 @@ const scenes=views.map((node,id)=>{
       c.fillStyle=color;c.beginPath();c.arc(x,y,r*(1+z*.15),0,2*PI);c.fill();
     }
     const series=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
-    if(id===0){
+    if(kind==='film'){
       // Скрученная киноплёнка.
       function ribbon(t,v){
         const phase=t*6+time*.42;
@@ -206,21 +211,51 @@ const scenes=views.map((node,id)=>{
       }
       for(let j=-15;j<=15;j++)line(series(70,t=>ribbon(t,j/16)),Math.abs(j)>13?.86:.33);
       for(let j=0;j<=60;j++)line([ribbon(j/60,-.94),ribbon(j/60,.94)],j%10?.15:.85);
-    }else if(id===1){
+    }else if(kind==='layers'){
       for(let j=-2;j<=2;j++){
         const y=j*(.62+.09*sin(time*2)),r=1.38;
         line([[-r,y,-r],[r,y,-r],[r,y,r],[-r,y,r],[-r,y,-r]],.98,.023);
         for(let i=-12;i<=12;i++)line([[-r,y,i*r/12],[r,y,i*r/12]],.32);
         bead([-r,y,r],.05);
       }
-    }else if(id===2){
+    }else if(kind==='chain'){
       for(let j=-1;j<=1;j++)for(let k=0;k<16;k++){
         line(series(64,t=>{
           const u=.94*cos(2*PI*t)+1.28*j,v=.74*sin(2*PI*t),z=(k-8)*.026;
           return j?[u,v,z]:[u,z,v];
         }),.52);
       }
-    }else if(id===3){
+    }else if(kind==='grid'){
+      // 3D волновая сетка производительности.
+      const n=9,span=3.4;
+      for(let i=0;i<=n;i++){
+        const u=(i/n-.5)*span;
+        line(series(32,t=>{const v=(t-.5)*span;return [u,.42*sin(u*1.7+time*1.6)*cos(v*1.4-time),v]}),.55,.014,'146,162,255');
+        line(series(32,t=>{const v=(t-.5)*span;return [v,.42*sin(v*1.7+time*1.6)*cos(u*1.4-time),u]}),.38,.012,'198,172,255');
+      }
+      bead([0,.42*sin(time*1.6)*cos(-time),0],.07,'#ff72bf');
+    }else if(kind==='pulse'){
+      // Концентрические импульсы и поток данных.
+      for(let r=0;r<3;r++){
+        const rad=.72+r*.56+.08*sin(time*2+r);
+        line(series(64,t=>[rad*cos(2*PI*t),0,rad*sin(2*PI*t)]),.68-r*.16,.018,'130,215,255');
+      }
+      for(let i=0;i<6;i++){
+        const ang=i*PI/3+time*.5;
+        line(series(36,t=>{const u=t*2-1;return [u*1.85*cos(ang),.65*sin(t*PI)*((i%2)?1:-1),u*1.85*sin(ang)]}),.5,.014,'255,114,191');
+        bead([1.85*cos(ang),0,1.85*sin(ang)],.055);
+      }
+      bead([0,0,0],.09,'#aebaff');
+    }else if(kind==='frame'){
+      // Вложенные рамки 9:16 и оси кадра.
+      for(let j=0;j<3;j++){
+        const z=(j-1)*.65+.12*sin(time*1.4+j),w=.92-j*.11,h=1.62-j*.16;
+        line([[-w,-h,z],[w,-h,z],[w,h,z],[-w,h,z],[-w,-h,z]],.9-j*.2,.022-j*.004,j===1?'255,114,191':'146,162,255');
+      }
+      line([[-.92,0,0],[.92,0,0]],.35,.012);
+      line([[0,-1.62,0],[0,1.62,0]],.35,.012);
+      bead([.92*cos(time),1.62*sin(time),0],.06,'#ff8a1e');
+    }else if(kind==='lab'){
       // A rotating network with one coloured node for each builder.
       const n=Number(count.value);
       if(size!==n){
@@ -296,7 +331,7 @@ function animateViews(now){
   if(!running||!visibleViews.size)return;
   if(now-previous>=1000/60-1){
     const dt=Math.min(.08,(now-previous)/1000);
-    for(const i of visibleViews)if(!(i===4&&highlight!==-1)&&!dragging.has(views[i])&&!views[i].closest('.waiting-build'))scenes[i](dt);
+    for(const i of visibleViews)if(!(i===orbitsIndex&&highlight!==-1)&&!dragging.has(views[i])&&!views[i].closest('.waiting-build'))scenes[i](dt);
     previous=now;
   }
   sceneFrame=requestAnimationFrame(animateViews);
@@ -311,8 +346,8 @@ const observer=new IntersectionObserver(entries=>{
   wake();
 });
 views.forEach(v=>observer.observe(v));
-for(const slider of [speed,count])slider.oninput=()=>{updateLabels();scenes[3]()};
-find('#reset').onclick=()=>{count.value=labSize();speed.value=1;updateLabels();scenes[3]()};
+for(const slider of [speed,count])slider.oninput=()=>{updateLabels();if(labIndex>=0)scenes[labIndex]()};
+find('#reset').onclick=()=>{count.value=labSize();speed.value=1;updateLabels();if(labIndex>=0)scenes[labIndex]()};
 find('#launch').onclick=()=>{
   finish();
   assemble(Number(count.value),Number(speed.value));
@@ -324,7 +359,24 @@ function light(index){
     s.classList.toggle('lit',i===index);
     socialLinks[i].classList.toggle('lit',i===index);
   });
-  scenes[4]();
+  if(orbitsIndex>=0)scenes[orbitsIndex]();
+}
+// Фильтр категорий промптов.
+const promptBtns=[...document.querySelectorAll('.prompt-filters button')];
+const promptCards=[...document.querySelectorAll('#prompts article')];
+for(const btn of promptBtns){
+  btn.onclick=()=>{
+    const cat=btn.dataset.cat;
+    for(const b of promptBtns)b.setAttribute('aria-pressed',String(b===btn));
+    for(const card of promptCards){
+      const show=cat==='all'||card.dataset.cat===cat;
+      card.classList.toggle('is-hidden',!show);
+    }
+    requestAnimationFrame(()=>{
+      views.forEach((v,i)=>{if(v.offsetParent&&visibleViews.has(i))scenes[i]()});
+      wake();
+    });
+  };
 }
 socialLinks.forEach((link,i)=>{
   for(const el of [link,satellites[i]]){
@@ -432,7 +484,9 @@ function assemble(team=labSize(),pace=1){
 // One pass per block. The document remains usable before the observer runs.
 const roster=[
   ['#prompts .tag, #prompts h2','Type'],
-  ['article','Prompt'],
+  ['#prompts article','Prompt'],
+  ['#cases .tag, #cases h2','Case'],
+  ['#cases .case-card','Build'],
   ['#lab .tag, #lab h2, #lab p','Copy'],
   ['#lab label, #lab .actions','Control'],
   ['#lab canvas','Mesh'],
@@ -443,9 +497,10 @@ const roster=[
   ['footer .bottom','Pulse']
 ];
 const roles={
-  Prompt:['Film','Layout','Chain'], Grid:['Brand','Menu','Projects','Contact'],
+  Prompt:['Film','Layout','Chain','Grid','Pulse','Frame'], Build:['Cron','PWA','Render'],
+  Grid:['Brand','Menu','Projects','Contact'],
   Copy:['Index','Type','Copy'], Control:['Count','Speed'], Link:['Video','News','Reels'],
-  Type:['Index','Type'], Title:['Index','Title']
+  Type:['Index','Type'], Case:['Index','Case'], Title:['Index','Title']
 };
 const targets=new Map();
 for(const [selector,name] of roster){
