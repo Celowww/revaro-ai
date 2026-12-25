@@ -2,17 +2,88 @@
 const dialog=document.querySelector('dialog');
 const copy=document.querySelector('#copy');
 const promptText=dialog.querySelector('p');
+const promptFields=document.querySelector('#promptFields');
+const resetPrompt=document.querySelector('#resetPrompt');
+let rawTemplate='',assembledText='',fieldInputs=[];
+
+function renderPromptPreview(){
+  const values=new Map(fieldInputs.map(({key,input})=>[key,input.value.trim()]));
+  promptText.replaceChildren();
+  const re=/\[([^\]]+)\]/g;
+  let last=0,out='',match;
+  while((match=re.exec(rawTemplate))!==null){
+    if(match.index>last){
+      const chunk=rawTemplate.slice(last,match.index);
+      promptText.append(document.createTextNode(chunk));
+      out+=chunk;
+    }
+    const key=match[1];
+    const val=values.get(key)||'';
+    const mark=document.createElement('mark');
+    if(val){
+      mark.className='is-filled';
+      mark.textContent=val;
+      out+=val;
+    }else{
+      mark.textContent=match[0];
+      out+=match[0];
+    }
+    promptText.append(mark);
+    last=re.lastIndex;
+  }
+  if(last<rawTemplate.length){
+    const tail=rawTemplate.slice(last);
+    promptText.append(document.createTextNode(tail));
+    out+=tail;
+  }
+  assembledText=out;
+  if(resetPrompt)resetPrompt.hidden=!fieldInputs.some(({input})=>input.value.trim());
+}
+
 for(const card of document.querySelectorAll('#prompts article')){
   card.querySelector('button').onclick=()=>{
     dialog.querySelector('h3').textContent=card.querySelector('h3').textContent;
-    promptText.textContent=card.querySelector('template').content.textContent;
+    rawTemplate=card.querySelector('template').content.textContent;
+    promptFields.replaceChildren();
+    fieldInputs=[];
+    const seen=new Set();
+    const re=/\[([^\]]+)\]/g;
+    let m;
+    while((m=re.exec(rawTemplate))!==null){
+      const key=m[1];
+      if(seen.has(key))continue;
+      seen.add(key);
+      const label=document.createElement('label');
+      const span=document.createElement('span');
+      span.textContent=key;
+      const input=document.createElement('input');
+      input.type='text';
+      input.placeholder=key;
+      input.autocomplete='off';
+      input.oninput=()=>{
+        copy.textContent='Скопировать';
+        renderPromptPreview();
+      };
+      label.append(span,input);
+      promptFields.append(label);
+      fieldInputs.push({key,input});
+    }
+    promptFields.hidden=!fieldInputs.length;
     copy.textContent='Скопировать';
+    renderPromptPreview();
     dialog.showModal();
+  };
+}
+if(resetPrompt){
+  resetPrompt.onclick=()=>{
+    for(const {input} of fieldInputs)input.value='';
+    copy.textContent='Скопировать';
+    renderPromptPreview();
   };
 }
 copy.onclick=async()=>{
   try{
-    await navigator.clipboard.writeText(promptText.textContent);
+    await navigator.clipboard.writeText(assembledText||promptText.textContent);
     copy.textContent='Скопировано ✓';
   }catch{
     const range=document.createRange();
