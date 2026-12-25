@@ -4,7 +4,8 @@ const copy=document.querySelector('#copy');
 const promptText=dialog.querySelector('p');
 const promptFields=document.querySelector('#promptFields');
 const resetPrompt=document.querySelector('#resetPrompt');
-let rawTemplate='',assembledText='',fieldInputs=[];
+const copyPromptLink=document.querySelector('#copyPromptLink');
+let rawTemplate='',assembledText='',fieldInputs=[],activePromptSlug='';
 
 function renderPromptPreview(){
   const values=new Map(fieldInputs.map(({key,input})=>[key,input.value.trim()]));
@@ -40,38 +41,70 @@ function renderPromptPreview(){
   if(resetPrompt)resetPrompt.hidden=!fieldInputs.some(({input})=>input.value.trim());
 }
 
+function updatePromptUrl(slug){
+  try{
+    const url=new URL(location.href);
+    if(slug)url.searchParams.set('prompt',slug);
+    else url.searchParams.delete('prompt');
+    history.replaceState(null,'',url.pathname+url.search+url.hash);
+  }catch{}
+}
+function openPromptCard(card,{updateUrl=true}={}){
+  if(!card)return;
+  activePromptSlug=card.dataset.prompt||'';
+  dialog.querySelector('h3').textContent=card.querySelector('h3').textContent;
+  rawTemplate=card.querySelector('template').content.textContent;
+  promptFields.replaceChildren();
+  fieldInputs=[];
+  const seen=new Set();
+  const re=/\[([^\]]+)\]/g;
+  let m;
+  while((m=re.exec(rawTemplate))!==null){
+    const key=m[1];
+    if(seen.has(key))continue;
+    seen.add(key);
+    const label=document.createElement('label');
+    const span=document.createElement('span');
+    span.textContent=key;
+    const input=document.createElement('input');
+    input.type='text';
+    input.placeholder=key;
+    input.autocomplete='off';
+    input.oninput=()=>{
+      copy.textContent='Скопировать';
+      renderPromptPreview();
+    };
+    label.append(span,input);
+    promptFields.append(label);
+    fieldInputs.push({key,input});
+  }
+  promptFields.hidden=!fieldInputs.length;
+  copy.textContent='Скопировать';
+  if(copyPromptLink)copyPromptLink.textContent='Ссылка на промпт';
+  renderPromptPreview();
+  if(updateUrl&&activePromptSlug)updatePromptUrl(activePromptSlug);
+  if(!dialog.open)dialog.showModal();
+}
 for(const card of document.querySelectorAll('#prompts article')){
-  card.querySelector('button').onclick=()=>{
-    dialog.querySelector('h3').textContent=card.querySelector('h3').textContent;
-    rawTemplate=card.querySelector('template').content.textContent;
-    promptFields.replaceChildren();
-    fieldInputs=[];
-    const seen=new Set();
-    const re=/\[([^\]]+)\]/g;
-    let m;
-    while((m=re.exec(rawTemplate))!==null){
-      const key=m[1];
-      if(seen.has(key))continue;
-      seen.add(key);
-      const label=document.createElement('label');
-      const span=document.createElement('span');
-      span.textContent=key;
-      const input=document.createElement('input');
-      input.type='text';
-      input.placeholder=key;
-      input.autocomplete='off';
-      input.oninput=()=>{
-        copy.textContent='Скопировать';
-        renderPromptPreview();
-      };
-      label.append(span,input);
-      promptFields.append(label);
-      fieldInputs.push({key,input});
+  card.querySelector('button').onclick=()=>openPromptCard(card);
+}
+dialog.addEventListener('close',()=>{
+  if(activePromptSlug){
+    activePromptSlug='';
+    updatePromptUrl('');
+  }
+});
+if(copyPromptLink){
+  copyPromptLink.onclick=async()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('prompt',activePromptSlug||'');
+    url.hash='prompts';
+    try{
+      await navigator.clipboard.writeText(url.href);
+      copyPromptLink.textContent='Ссылка скопирована ✓';
+    }catch{
+      copyPromptLink.textContent='Скопируй из адресной строки';
     }
-    promptFields.hidden=!fieldInputs.length;
-    copy.textContent='Скопировать';
-    renderPromptPreview();
-    dialog.showModal();
   };
 }
 if(resetPrompt){
@@ -127,7 +160,7 @@ function draw(){
   const a=.43+angle,b=pitch+.52+.28*sin(angle*1.5);
   const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
   rings.length=0;
-  const points=model(),limit=70*weave;
+  const points=model(),limit=(innerWidth<=850?56:70)*weave;
   for(let k=0;k<6;k++){
     for(let j=0;j<limit;j++){
       const {x,y,z,dx,dy,dz,t,ring}=points[70*k+j];
@@ -174,7 +207,7 @@ function play(){
   cancelAnimationFrame(frame);
   pause.textContent=running?'Ⅱ':'▷';
   pause.setAttribute('aria-label',running?'Остановить вращение':'Запустить вращение');
-  if(visible&&running&&!assembly)frame=requestAnimationFrame(tick);
+  if(!document.hidden&&visible&&running&&!assembly)frame=requestAnimationFrame(tick);
 }
 pause.onclick=()=>toggleMotion();
 document.querySelector('#next').onclick=()=>{
@@ -183,7 +216,7 @@ document.querySelector('#next').onclick=()=>{
   draw();
 };
 new ResizeObserver(()=>{
-  canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.65));
+  canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(devicePixelRatio,innerWidth<=850?1.25:1.5));
   draw();
 }).observe(canvas);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(canvas);
@@ -390,7 +423,7 @@ const scenes=views.map((node,id)=>{
   }
   rotate(node,(x,y)=>{yaw+=x;tilt+=y;paint()});
   new ResizeObserver(()=>{
-    const d=Math.min(devicePixelRatio,1.65);
+    const d=Math.min(devicePixelRatio,innerWidth<=850?1.25:1.5);
     node.pixelRatio=d;
     node.width=Math.round(node.clientWidth*d);node.height=Math.round(node.clientHeight*d);
     if(visibleViews.has(id))paint();
@@ -399,7 +432,7 @@ const scenes=views.map((node,id)=>{
 });
 function animateViews(now){
   sceneFrame=null;
-  if(!running||!visibleViews.size)return;
+  if(document.hidden||!running||!visibleViews.size)return;
   if(now-previous>=1000/60-1){
     const dt=Math.min(.08,(now-previous)/1000);
     for(const i of visibleViews)if(!(i===orbitsIndex&&highlight!==-1)&&!dragging.has(views[i])&&!views[i].closest('.waiting-build'))scenes[i](dt);
@@ -407,7 +440,19 @@ function animateViews(now){
   }
   sceneFrame=requestAnimationFrame(animateViews);
 }
-function wake(){if(!sceneFrame)sceneFrame=requestAnimationFrame(animateViews)}
+function wake(){if(!document.hidden&&!sceneFrame)sceneFrame=requestAnimationFrame(animateViews)}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    cancelAnimationFrame(frame);
+    cancelAnimationFrame(sceneFrame);
+    sceneFrame=null;
+  }else{
+    previous=performance.now();
+    last=previous;
+    play();
+    wake();
+  }
+});
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
     const i=views.indexOf(entry.target);
@@ -595,7 +640,14 @@ addEventListener('resize',()=>{
 new IntersectionObserver(([entry])=>{
   if(!entry.isIntersecting&&assembly)finish();
 }).observe(hero);
-if(running){
+const initialPromptParam=new URLSearchParams(location.search).get('prompt')||(location.hash.startsWith('#prompt-')?location.hash.slice(8):'');
+const initialPromptCard=initialPromptParam?document.querySelector('#prompts article[data-prompt="'+CSS.escape(initialPromptParam)+'"]'):null;
+if(initialPromptCard){
+  finish();
+  stopJourney();
+  initialPromptCard.scrollIntoView({behavior:'auto',block:'center'});
+  openPromptCard(initialPromptCard,{updateUrl:false});
+}else if(running){
   if(!location.hash&&!scrollY)assemble(labSize(),1.45);
   startJourney();
 }

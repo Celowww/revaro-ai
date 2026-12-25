@@ -57,9 +57,12 @@ dialog mark.is-filled{background:#2fd17c26;color:#b8ffd6}
 .prompt-fields input{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid #ffffff24;background:#0a0e18;color:#fff;font:14px Inter,Arial,sans-serif;outline:none}
 .prompt-fields input:focus{border-color:var(--accent);box-shadow:0 0 0 2px #8396ff33}
 .dialog-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#resetPrompt{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);color:var(--fog);font-size:14px}
+#resetPrompt,#copyPromptLink{min-height:44px;padding:0 18px;border-radius:40px;border:1px solid var(--line);color:var(--fog);font-size:14px}
 #resetPrompt[hidden]{display:none}
-#resetPrompt:hover{color:#fff;border-color:var(--accent)}
+#resetPrompt:hover,#copyPromptLink:hover{color:#fff;border-color:var(--accent)}
+.dialog-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--fog)}
+.dialog-note a{color:var(--accent);border-bottom:1px solid #8396ff55}
+.dialog-note a:hover{color:#fff;border-color:#fff}
 dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
 form{float:right;font-size:28px}
 @media(max-width:850px){
@@ -164,6 +167,7 @@ header .brand { touch-action: manipulation; -webkit-user-select: none; user-sele
 .case-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}
 .case-chips span{font:500 11px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid #8396ff44;background:#8396ff12;border-radius:999px;padding:5px 10px}
 .cases-cta{flex-wrap:wrap;margin-top:28px}
+#prompts,#cases,#lab,#social,footer{content-visibility:auto;contain-intrinsic-size:auto 560px}
 @media(max-width:850px){
  #cases{padding:36px 0}
  .cases-grid{grid-template-columns:1fr}
@@ -171,4 +175,5 @@ header .brand { touch-action: manipulation; -webkit-user-select: none; user-sele
  .cases-cta a{flex:1 1 auto;justify-content:center}
  .prompt-filters{gap:6px}
  .prompt-filters button{padding:0 14px;font-size:13px}
+ .dialog-actions button{flex:1 1 auto;min-height:44px;justify-content:center}
 }
