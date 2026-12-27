@@ -2,182 +2,239 @@
 <html lang="ru" id="top">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090f">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080e">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>REVARO AI — нейросети на практике</title>
-<meta name="description" content="Никита тестирует ИИ-инструменты на реальных задачах. Короткие разборы, автоматизация и готовые промпты REVARO AI.">
+<title>REVARO AI · Лаборатория промптов</title>
+<meta name="description" content="Разбери кадр на промпты, меняй материалы и сравнивай результат. Готовые шаблоны для видео, сайтов и AI-агентов, примеры автоматизации от Никиты.">
 <link rel="canonical" href="https://ai.revaromedia.ru/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ai.revaromedia.ru/">
-<meta property="og:title" content="REVARO AI — нейросети на практике">
-<meta property="og:description" content="Готовые промпты, живые кейсы автоматизации и разборы ИИ-инструментов без воды.">
-<meta property="og:image" content="https://ai.revaromedia.ru/assets/og-preview.jpg">
+<meta property="og:title" content="REVARO AI · Лаборатория промптов">
+<meta property="og:description" content="Девять образов в студии. Собери промпт для своего кадра или выбери шаблон для видео, сайта и работы с агентом.">
+<meta property="og:image" content="https://ai.revaromedia.ru/assets/studio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="REVARO AI — нейросети на практике">
+<meta property="og:image:alt" content="Стеклянная колибри из студии REVARO AI">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "REVARO AI — нейросети на практике",
-  "url": "https://ai.revaromedia.ru/",
-  "inLanguage": "ru",
-  "description": "Готовые промпты с конструктором полей, живые кейсы автоматизации и разборы ИИ-инструментов без воды."
-}
+{"@context":"https://schema.org","@type":"WebSite","name":"REVARO AI","url":"https://ai.revaromedia.ru/","inLanguage":"ru","description":"Визуальная студия, конструктор промптов и примеры автоматизации."}
 </script>
-<link rel="icon" href="assets/ai.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/tab.png">
+<link rel="icon" type="image/svg+xml" href="assets/tab.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/touch.png">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="style.css?v=12">
-<link rel="stylesheet" href="swarm.css?v=9">
-<script defer src="swarm.js?v=9"></script>
-<script defer src="main.js?v=13"></script>
-<script defer src="extra.js?v=1"></script>
+<link rel="stylesheet" href="fonts.css?v=2">
+<link rel="stylesheet" href="style.css?v=20">
 <script defer src="track.js?v=2"></script>
+<script defer src="main.js?v=20"></script>
+<script defer src="studio.js?v=1"></script>
+<script defer src="extra.js?v=2"></script>
 </head>
 <body>
-<header><nav>
-<a class="brand" href="#top" aria-label="REVARO AI · Наверх"><i></i>REVARO <em>AI</em></a>
-<div class="links" id="links"><a href="#about">О канале</a><a href="#prompts">Промпты</a><a href="#cases">Кейсы</a><a href="#lab">Лаборатория</a><a href="#social">Соцсети</a></div>
-<button id="replay">Повторить сборку</button>
-<button id="menu" aria-controls="links" aria-expanded="false">Меню</button>
-</nav></header>
-<main>
-<section id="about">
+<header id="bar">
+<nav class="wrap">
+<a class="brand" href="#top" aria-label="REVARO AI · Наверх"><img src="assets/monogram.svg" width="32" height="32" alt="">REVARO <b>AI</b></a>
+<div class="links" id="links"><a href="#lab" aria-current="location">Студия</a><a href="#prompts">Промпты</a><a href="#cases">Кейсы</a><a href="#roiCalc">Калькулятор</a></div>
+<div class="tools">
+<button id="motion" class="icon" aria-label="Остановить анимацию" title="Остановить анимацию"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-dasharray="2 3.24"/><path class="pause" d="M10 9v6m4-6v6"/><path class="play" d="M10 8v8l6-4z"/></svg></button>
+<a class="telegram" aria-label="Telegram" href="https://t.me/revaroai"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 11 21 3.5q2-.7 1.5 2L19 20q-.4 2-2 1L11 16q-.8-.8.2-1.6l6-6q.4-.7-.5-.2L8 14l-6-2q-1-.5 0-1Z"/></svg><span>Telegram</span></a>
+<button id="menu" class="icon" aria-controls="links" aria-expanded="false" aria-label="Меню"><i></i></button>
+</div>
+</nav>
+</header>
+<main id="about">
+<section id="lab" aria-label="Визуальная студия">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap stage">
 <div class="intro">
-<div class="tag">Авторский канал Никиты</div>
-<h1>REVARO <em>AI</em></h1>
-<h2>Нейросети на практике</h2>
-<p>Тестирую ИИ на реальных задачах. Показываю, как собрать сайт, смонтировать ролик и поручить рутину агентам.</p>
-<div class="actions"><a class="primary" href="#lab">Лаборатория</a><a href="#prompts">Промпты</a></div>
-</div>
-<figure>
-<canvas tabindex="0" aria-label="Объёмная фигура из светящихся нитей. Вращайте перетаскиванием или клавишами со стрелками"></canvas>
-<figcaption><button id="pause" aria-label="Остановить вращение">Ⅱ</button><output>01 / 03　Узел</output><button id="next" aria-label="Следующая фигура">Сменить</button></figcaption>
+<p class="tag">Нейросети на практике</p>
+<h1>От промпта<br>до <em>кадра.</em></h1>
+<p class="lead">Выбери объект и материал. Сравни детали и&nbsp;забери промпт для своего изображения.</p>
+<div class="actions">
+<button class="primary" id="recipe"><svg viewBox="0 0 24 24"><path d="M8 3H4v18h16V8l-5-5H8Zm6 0v6h6M8 12h5m-5 4h8"/></svg>Открыть промпт</button>
+<a href="#prompts" class="outline">Библиотека <sup>12</sup></a>
+</div></div>
+<figure id="art">
+<button id="zoom" aria-label="Рассмотреть и сравнить материалы" title="Рассмотреть и сравнить">
+<img id="subject" src="assets/lab/bird-glass.webp" alt="Колибри из синего стекла" width="1280" height="1280" fetchpriority="high">
+</button>
+<div class="load-note" role="status" hidden></div>
 </figure>
-</section>
-<section id="prompts">
-<div class="tag">Библиотека</div>
-<h2>Готовые промпты</h2>
-<div class="prompt-filters" role="group" aria-label="Категория промптов">
-<button type="button" data-cat="all" aria-pressed="true">Все</button>
-<button type="button" data-cat="video" aria-pressed="false">Видео и текст</button>
-<button type="button" data-cat="web" aria-pressed="false">Веб и код</button>
-<button type="button" data-cat="agents" aria-pressed="false">Агенты</button>
+<div id="console">
+<div class="choose" role="group" aria-label="Объект">
+<button data-object="bird" aria-label="Колибри" aria-pressed="true"><img src="assets/lab/bird-mini.webp" width="56" height="56" alt=""></button>
+<button data-object="fish" aria-label="Рыбка" aria-pressed="false"><img src="assets/lab/fish-mini.webp" width="56" height="56" alt=""></button>
+<button data-object="fly" aria-label="Бабочка" aria-pressed="false"><img src="assets/lab/fly-mini.webp" width="56" height="56" alt=""></button>
+<div class="counter"><small id="number">01 / 03</small><span id="specimen" aria-live="polite">Колибри</span></div>
 </div>
+<div class="materials" role="group" aria-label="Материал">
+<button data-material="glass" aria-pressed="true"><i></i>Стекло</button>
+<button data-material="gold" aria-pressed="false"><i></i>Золото</button>
+<button data-material="paper" aria-pressed="false"><i></i>Бумага</button>
+</div>
+<button id="compare" class="compare"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H5q-2 0-2 2v10q0 2 2 2h3M16 5h3q2 0 2 2v10q0 2-2 2h-3"/></svg>Сравнить</button>
+</div>
+</div>
+</section>
+<section id="prompts" class="wrap block">
+<div class="title-row"><div><p class="tag">Библиотека</p><h2>Промпты <sup>12</sup></h2></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Поиск по задаче" placeholder="Найти задачу" maxlength="80"></label></div>
+<div class="prompt-filters" role="group" aria-label="Категория промптов">
+<button data-cat="all" aria-pressed="true">Все</button>
+<button data-cat="video" aria-pressed="false">Видео и текст</button>
+<button data-cat="web" aria-pressed="false">Веб и код</button>
+<button data-cat="agents" aria-pressed="false">Агенты</button>
+<button data-cat="saved" aria-pressed="false">Избранное</button>
+</div>
+<p id="storageNotice" role="status" hidden>Хранилище недоступно. Изменения останутся до перезагрузки страницы.</p>
 <div class="cards">
-<article data-cat="video" data-prompt="shorts-script"><canvas data-scene="film" tabindex="0" aria-label="Плёнка. Вращайте мышью или клавиатурой"></canvas><small>01　/　ТЕКСТ</small><h3>Сценарий для Shorts</h3><p>Из одной идеи в покадровый план на 30 секунд.</p><button>Открыть промпт</button>
-<template>Моя тема — [тема]. Зритель — [для кого ролик]. Напиши сценарий вертикального видео на 30 секунд. Начни с кадра, в котором уже виден результат. Покажи три действия, которые к нему привели. Для каждого укажи время, реплику и то, что зритель увидит на экране. Не придумывай факты и цифры. Заверши одним конкретным советом. Проверь, что весь текст можно произнести за 30 секунд.</template></article>
-<article data-cat="web" data-prompt="site-prototype"><canvas data-scene="layers" tabindex="0" aria-label="Слои макета. Вращайте мышью или клавиатурой"></canvas><small>02　/　ДИЗАЙН</small><h3>Прототип сайта</h3><p>От описания проекта до первой версии в браузере.</p><button>Открыть промпт</button>
-<template>Собери одностраничный сайт для [проект]. Посетитель — [аудитория]. Главное действие — [цель]. Предложи три варианта первого экрана, кратко объясни выбор лучшего и реализуй его в одном HTML-файле со встроенными CSS и JavaScript. Продумай навигацию с клавиатуры и адаптацию под экран шириной 375 пикселей. Используй только предоставленные факты. Отметь места, куда нужно вставить мои материалы.</template></article>
-<article data-cat="agents" data-prompt="routine-audit"><canvas data-scene="chain" tabindex="0" aria-label="Цепочка действий. Вращайте мышью или клавиатурой"></canvas><small>03　/　АГЕНТЫ</small><h3>Разбор рутины</h3><p>Какие шаги можно доверить агенту и что проверить самому.</p><button>Открыть промпт</button>
-<template>Я регулярно выполняю задачу [описание]. Вот как я делаю это сейчас — [шаги]. Спроси, каких данных не хватает. Раздели процесс на шаги и для каждого укажи входные данные, ожидаемый результат и способ проверки. Выбери один повторяющийся шаг для автоматизации. Подготовь инструкцию для агента и тест на вымышленных данных. Отдельно отметь действия, для которых нужно моё подтверждение. Ничего не отправляй и не меняй.</template></article>
-<article data-cat="web" data-prompt="site-speed-audit"><canvas data-scene="grid" tabindex="0" aria-label="Сетка интерфейса. Вращайте мышью или клавиатурой"></canvas><small>04　/　КОД</small><h3>Аудит и ускорение сайта</h3><p>Найти лишний вес, битые пути и проблемы на телефоне.</p><button>Открыть промпт</button>
-<template>Проведи аудит моего статического сайта в папке [путь]. Проверь: 1) какие файлы в assets/ реально используются, а какие лежат мёртвым грузом (ничего не удаляй, выведи список и объём); 2) все относительные пути и версии ?v= в HTML; 3) вёрстку и переполнение на ширине 375–390 пикселей и размеры кнопок (минимум 44px); 4) ошибки консоли, контраст и метатеги OpenGraph. Сначала дай короткий план правок с приоритетом по эффекту, без переписывания того, что уже работает.</template></article>
-<article data-cat="agents" data-prompt="metrics-cron"><canvas data-scene="pulse" tabindex="0" aria-label="Импульс данных. Вращайте мышью или клавиатурой"></canvas><small>05　/　ДАННЫЕ</small><h3>Автосбор метрик и сводка</h3><p>Спроектировать сбор цифр по расписанию и алерты без шума.</p><button>Открыть промпт</button>
-<template>Мне нужно автоматически собирать метрики из [список площадок/API] каждые [интервал]. Спроектируй простую схему без лишних серверов: таблицы хранения, защиту от дублей и перегрузки лимитов API, сжатие старых точек и правило уведомлений только при реальном скачке или ошибке сбора. Укажи, где хранить секреты, какие ошибки логировать и как проверять, что расписание живо. Разбей запуск на 3 маленьких шага с проверкой после каждого.</template></article>
-<article data-cat="video" data-prompt="video-precheck"><canvas data-scene="frame" tabindex="0" aria-label="Кадр и рамка. Вращайте мышью или клавиатурой"></canvas><small>06　/　ВИДЕО</small><h3>Проверка ролика до выхода</h3><p>Чек-лист по хуку, звуку, кадрам и контрасту обложки.</p><button>Открыть промпт</button>
-<template>Проверь мой готовый короткий ролик перед публикацией. Тема — [тема], длительность — [сек], площадка — [Reels/Shorts/TikTok]. Пройдись по 5 пунктам: 1) понятен ли результат в первые 1,5 секунды без звука; 2) нет ли пауз, воды и лишних слов в репликах; 3) читается ли текст с экрана и не попадает ли он под интерфейс площадки; 4) ровный ли баланс голоса и фонового звука; 5) зацепит ли первый кадр на обложке в маленьком размере. Верни список конкретных правок с таймкодами.</template></article>
-<article data-cat="video" data-prompt="repurpose-thread"><canvas data-scene="film" tabindex="0" aria-label="Разбор ролика. Вращайте мышью или клавиатурой"></canvas><small>07　/　КОНТЕНТ</small><h3>Из ролика в пост и Threads</h3><p>Переупаковать один выпуск в 3 формата без потери смысла.</p><button>Открыть промпт</button>
-<template>Вот транскрипт моего ролика: [текст]. Сделай из него 3 публикации под [аудитория]: 1) короткий пост для Telegram до 700 знаков с конкретной пользой и без воды; 2) ветку из 4 коротких постов для Threads с сильным первым тезисом; 3) 3 варианта заголовка для обложки до 4 слов. Сохраняй только факты из транскрипта, не добавляй выдуманные цифры и клише.</template></article>
-<article data-cat="web" data-prompt="seo-pack"><canvas data-scene="grid" tabindex="0" aria-label="SEO-структура. Вращайте мышью или клавиатурой"></canvas><small>08　/　SEO</small><h3>SEO и OpenGraph пакет</h3><p>Собрать title, description, JSON-LD и превью под любую страницу.</p><button>Открыть промпт</button>
-<template>Подготовь SEO-пакет для страницы [название проекта]. Ссылка — [URL]. Главный запрос — [запрос]. Верни: 1) title до 60 символов и description до 155; 2) короткие og:title и og:description для Telegram; 3) валидный JSON-LD (WebSite/Product/Person); 4) текст для robots.txt и sitemap.xml. Без переспама ключевыми словами.</template></article>
-<article data-cat="agents" data-prompt="bug-triage"><canvas data-scene="chain" tabindex="0" aria-label="Разбор ошибки. Вращайте мышью или клавиатурой"></canvas><small>09　/　ОТЛАДКА</small><h3>Поиск причины бага без угадывания</h3><p>Строгий промпт для агента, чтобы чинил корень проблемы.</p><button>Открыть промпт</button>
-<template>В проекте [проект] возникла проблема: [симптом]. Шаги воспроизведения: [шаги]. Не меняй код сразу. Сначала найди корневую причину по логам и исходникам, проверь 2–3 гипотезы и покажи доказательства. Затем предложи минимальное точечное исправление, перечисли риск побочных эффектов и составь короткий чек-лист проверки после правки.</template></article>
-<article data-cat="web" data-prompt="mobile-fix"><canvas data-scene="layers" tabindex="0" aria-label="Мобильный макет. Вращайте мышью или клавиатурой"></canvas><small>10　/　АДАПТИВ</small><h3>Доводка сайта под 375–390 px</h3><p>Убрать горизонтальный скролл, мелкие кнопки и сжатые карточки.</p><button>Открыть промпт</button>
-<template>Проверь CSS и вёрстку страницы [страница] на ширине 375 и 390 пикселей. Найди: 1) элементы, вызывающие горизонтальный скролл; 2) кнопки и ссылки ниже 44px; 3) тексты, которые слипаются или обрезаются; 4) тяжёлые блоки без lazy-load или сдвигающие макет. Дай точные CSS-правки только внутри нужных медиазапросов, не ломая десктопную версию.</template></article>
-<article data-cat="agents" data-prompt="weekly-digest"><canvas data-scene="pulse" tabindex="0" aria-label="Сводка недели. Вращайте мышью или клавиатурой"></canvas><small>11　/　АНАЛИТИКА</small><h3>Сводка недели из сырых таблиц</h3><p>Превратить выгрузку цифр в 5 решений на следующую неделю.</p><button>Открыть промпт</button>
-<template>Вот статистика моих проектов за неделю: [данные]. Ниша — [ниша]. Составь короткий отчёт на 1 экран: 1) 3 главных факта (только по цифрам); 2) что выстрелило и почему; 3) что просело и требует проверки; 4) 3 конкретных эксперимента на следующую неделю с понятной метрикой успеха. Без общих советов.</template></article>
-<article data-cat="video" data-prompt="cover-prompt"><canvas data-scene="frame" tabindex="0" aria-label="Обложка ролика. Вращайте мышью или клавиатурой"></canvas><small>12　/　ОБЛОЖКА</small><h3>Концепция обложки для Shorts/Reels</h3><p>3 контрастных идеи первого кадра, которые читаются в миниатюре.</p><button>Открыть промпт</button>
-<template>Придумай 3 концепции обложки для ролика на тему [тема]. Объект в кадре — [объект]. Цель — чтобы суть считывалась за 0,5 секунды в маленькой превьюшке на телефоне. Для каждого варианта укажи: композицию, 2–3 слова крупного текста, контрастный цветовой акцент и что убрать из фона, чтобы не было визуального шума.</template></article>
-</div></section>
-<section id="cases">
-<div class="tag">На практике</div>
-<h2>Собрано и работает сейчас</h2>
-<p class="cases-lead">Не теория и не демки — живые инструменты, на которых работают мои каналы каждый день.</p>
+<article data-cat="video" data-prompt="shorts-script">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 8h16M8 4 11 8m3-4 3 4m-7 3v6l5-3z"/></svg>
+<div><h3><button class="open">Сценарий для Shorts</button></h3><p>План на 30 секунд с репликами и кадрами.</p></div>
+<button class="favorite icon" aria-label="В избранное · Сценарий для Shorts" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Моя тема — [тема]. Зритель — [для кого ролик]. Напиши сценарий вертикального видео на 30 секунд. Начни с кадра, в котором уже виден результат. Покажи три действия, которые к нему привели. Для каждого укажи время, реплику и то, что зритель увидит на экране. Не придумывай факты и цифры. Заверши одним конкретным советом. Проверь, что весь текст можно произнести за 30 секунд.</template>
+</article>
+<article data-cat="web" data-prompt="site-prototype">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l10 5 10-5M2 16l10 5 10-5M2 8l10 5 10-5L12 3Z"/></svg>
+<div><h3><button class="open">Прототип сайта</button></h3><p>От описания проекта до первой версии в браузере.</p></div>
+<button class="favorite icon" aria-label="В избранное · Прототип сайта" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Собери одностраничный сайт для [проект]. Посетитель — [аудитория]. Главное действие — [цель]. Предложи три варианта первого экрана, кратко объясни выбор лучшего и реализуй его в одном HTML-файле со встроенными CSS и JavaScript. Продумай навигацию с клавиатуры и адаптацию под экран шириной 375 пикселей. Используй только предоставленные факты. Отметь места, куда нужно вставить мои материалы.</template>
+</article>
+<article data-cat="agents" data-prompt="routine-audit">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12M6 17h12M12 7v10M3 4h6v6H3zM15 14h6v6h-6z"/></svg>
+<div><h3><button class="open">Разбор рутины</button></h3><p>Какие шаги можно доверить агенту.</p></div>
+<button class="favorite icon" aria-label="В избранное · Разбор рутины" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Я регулярно выполняю задачу [описание]. Вот как я делаю это сейчас — [шаги]. Спроси, каких данных не хватает. Раздели процесс на шаги и для каждого укажи входные данные, ожидаемый результат и способ проверки. Выбери один повторяющийся шаг для автоматизации. Подготовь инструкцию для агента и тест на вымышленных данных. Отдельно отметь действия, для которых нужно моё подтверждение. Ничего не отправляй и не меняй.</template>
+</article>
+<article data-cat="web" data-prompt="site-speed-audit">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17a10 10 0 1 1 20 0M12 15l5-6M5 14l1.5.5M7 9l1 1m4-3v1"/></svg>
+<div><h3><button class="open">Ускорение сайта</button></h3><p>Поиск тяжёлых файлов и битых ссылок.</p></div>
+<button class="favorite icon" aria-label="В избранное · Ускорение сайта" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Проведи аудит моего статического сайта в папке [путь]. Проверь: 1) какие файлы в assets/ реально используются, а какие лежат мёртвым грузом (ничего не удаляй, выведи список и объём); 2) все относительные пути и версии ?v= в HTML; 3) вёрстку и переполнение на ширине 375–390 пикселей и размеры кнопок (минимум 44px); 4) ошибки консоли, контраст и метатеги OpenGraph. Сначала дай короткий план правок с приоритетом по эффекту, без переписывания того, что уже работает.</template>
+</article>
+<article data-cat="agents" data-prompt="metrics-cron">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+<div><h3><button class="open">Сбор метрик</button></h3><p>План автоматизации и настройки уведомлений.</p></div>
+<button class="favorite icon" aria-label="В избранное · Сбор метрик" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Мне нужно автоматически собирать метрики из [список площадок/API] каждые [интервал]. Спроектируй простую схему без лишних серверов: таблицы хранения, защиту от дублей и перегрузки лимитов API, сжатие старых точек и правило уведомлений только при реальном скачке или ошибке сбора. Укажи, где хранить секреты, какие ошибки логировать и как проверять, что расписание живо. Разбей запуск на 3 маленьких шага с проверкой после каждого.</template>
+</article>
+<article data-cat="video" data-prompt="video-precheck">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6m5-3 3 3 5-6"/></svg>
+<div><h3><button class="open">Проверка ролика</button></h3><p>Звук, ритм, титры и первый кадр.</p></div>
+<button class="favorite icon" aria-label="В избранное · Проверка ролика" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Проверь мой готовый короткий ролик перед публикацией. Тема — [тема], длительность — [сек], площадка — [Reels/Shorts/TikTok]. Пройдись по 5 пунктам: 1) понятен ли результат в первые 1,5 секунды без звука; 2) нет ли пауз, воды и лишних слов в репликах; 3) читается ли текст с экрана и не попадает ли он под интерфейс площадки; 4) ровный ли баланс голоса и фонового звука; 5) зацепит ли первый кадр на обложке в маленьком размере. Верни список конкретных правок с таймкодами.</template>
+</article>
+<article data-cat="video" data-prompt="repurpose-thread">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12h-9l-5 4v-4H4zM8 8h8m-8 4h6"/></svg>
+<div><h3><button class="open">Из видео в пост</button></h3><p>Три формата публикации из одного текста.</p></div>
+<button class="favorite icon" aria-label="В избранное · Из видео в пост" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Вот транскрипт моего ролика: [текст]. Сделай из него 3 публикации под [аудитория]: 1) короткий пост для Telegram до 700 знаков с конкретной пользой и без воды; 2) ветку из 4 коротких постов для Threads с сильным первым тезисом; 3) 3 варианта заголовка для обложки до 4 слов. Сохраняй только факты из транскрипта, не добавляй выдуманные цифры и клише.</template>
+</article>
+<article data-cat="web" data-prompt="seo-pack">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM6 10h8m-4-4v8"/></svg>
+<div><h3><button class="open">Превью для ссылок</button></h3><p>Заголовок, описание, OpenGraph и SEO.</p></div>
+<button class="favorite icon" aria-label="В избранное · Превью для ссылок" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Подготовь SEO-пакет для страницы [название проекта]. Ссылка — [URL]. Главный запрос — [запрос]. Верни: 1) title до 60 символов и description до 155; 2) короткие og:title и og:description для Telegram; 3) валидный JSON-LD (WebSite/Product/Person); 4) текст для robots.txt и sitemap.xml. Без переспама ключевыми словами.</template>
+</article>
+<article data-cat="agents" data-prompt="bug-triage">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v8a5 5 0 0 1-10 0zM9 7 7 3m8 4 2-4M7 12H3m14 0h4M7 16l-3 2m13-2 3 2M12 11v9"/></svg>
+<div><h3><button class="open">Поиск причины ошибки</button></h3><p>Гипотезы, проверка и план исправления.</p></div>
+<button class="favorite icon" aria-label="В избранное · Поиск причины ошибки" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>В проекте [проект] возникла проблема: [симптом]. Шаги воспроизведения: [шаги]. Не меняй код сразу. Сначала найди корневую причину по логам и исходникам, проверь 2–3 гипотезы и покажи доказательства. Затем предложи минимальное точечное исправление, перечисли риск побочных эффектов и составь короткий чек-лист проверки после правки.</template>
+</article>
+<article data-cat="web" data-prompt="mobile-fix">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6zM10 18h4"/></svg>
+<div><h3><button class="open">Версия для телефона</button></h3><p>Как уместить интерфейс на узком экране.</p></div>
+<button class="favorite icon" aria-label="В избранное · Версия для телефона" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Проверь CSS и вёрстку страницы [страница] на ширине 375 и 390 пикселей. Найди: 1) элементы, вызывающие горизонтальный скролл; 2) кнопки и ссылки ниже 44px; 3) тексты, которые слипаются или обрезаются; 4) тяжёлые блоки без lazy-load или сдвигающие макет. Дай точные CSS-правки только внутри нужных медиазапросов, не ломая десктопную версию.</template>
+</article>
+<article data-cat="agents" data-prompt="weekly-digest">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18v-6m5 6V7m5 11v-4m5 4V3M2 21h20"/></svg>
+<div><h3><button class="open">Сводка за неделю</button></h3><p>Что изменилось и что проверить дальше.</p></div>
+<button class="favorite icon" aria-label="В избранное · Сводка за неделю" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Вот статистика моих проектов за неделю: [данные]. Ниша — [ниша]. Составь короткий отчёт на 1 экран: 1) 3 главных факта (только по цифрам); 2) что выстрелило и почему; 3) что просело и требует проверки; 4) 3 конкретных эксперимента на следующую неделю с понятной метрикой успеха. Без общих советов.</template>
+</article>
+<article data-cat="video" data-prompt="cover-prompt">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>
+<div><h3><button class="open">Обложка для Shorts</button></h3><p>Три идеи для вертикального кадра.</p></div>
+<button class="favorite icon" aria-label="В избранное · Обложка для Shorts" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg></button>
+<template>Придумай 3 концепции обложки для ролика на тему [тема]. Объект в кадре — [объект]. Цель — чтобы суть считывалась за 0,5 секунды в маленькой превьюшке на телефоне. Для каждого варианта укажи: композицию, 2–3 слова крупного текста, контрастный цветовой акцент и что убрать из фона, чтобы не было визуального шума.</template>
+</article>
+</div>
+<div id="empty" hidden><p role="status"></p><button class="outline">Показать все</button></div>
+</section>
+<section id="cases" class="block">
+<div class="wrap">
+<p class="tag">Опыт REVARO</p><h2>Как я работаю с ИИ</h2>
 <div class="cases-grid">
 <article class="case-card" data-case="supabase-metrics">
-<small>01　/　SUPABASE · CRON</small>
-<h3>Облачный сбор метрик 5 площадок</h3>
-<p>Edge Function и pg_cron опрашивают YouTube, TikTok, Instagram, Threads и Telegram каждые 15 минут. История сжимается ночью, а Web Push на iPhone приходит только при росте или ошибке — без включённого Mac.</p>
-<details class="case-more"><summary>Схема и результат</summary>
-<ul><li><b>Поток:</b> pg_cron (15 мин) → Edge Function → Postgres (RLS owner-only) → Web Push.</li><li><b>До / После:</b> ручной обход 5 приложений → автосбор 24/7 и 0 пропусков при закрытом ноутбуке.</li><li><b>Хранение:</b> ночное сжатие точек старше 7/30 дней держит базу в пределах бесплатного тарифа.</li></ul>
-</details>
-<div class="case-chips"><span>Supabase</span><span>pg_cron</span><span>Web Push</span></div>
+<div class="diagram plot" aria-hidden="true"><svg viewBox="0 0 320 144"><path d="M0 126Q45 125 73 96T135 82T204 66T254 47T320 11"/><circle cx="254" cy="47" r="4"/></svg></div>
+<h3>Аналитика пяти площадок</h3>
+<p>Один сборщик проверяет просмотры каждые 15 минут. Когда ролик набирает скорость, я получаю уведомление.</p>
+<details><summary>Как это устроено</summary><p>По расписанию Supabase запускает сбор метрик YouTube, TikTok, Instagram, Threads и Telegram. Обработчик сравнивает прирост с заданным порогом. По сводке за неделю я прошу ИИ найти закономерности и проверяю их по исходным цифрам.</p><button data-example="weekly-digest">Промпт для сводки</button></details>
 </article>
 <article class="case-card" data-case="owner-pwa">
-<small>02　/　PWA · IPHONE</small>
-<h3>Единый кабинет для Авто и AI</h3>
-<p>Закрытое веб-приложение с переключением каналов, графиками динамики и скорости набора просмотров, черновиками сценариев, очередью ИИ-агентов и строгой изоляцией через RLS и CSP.</p>
-<details class="case-more"><summary>Схема и результат</summary>
-<ul><li><b>Поток:</b> iPhone PWA → Supabase Auth + RPC → мгновенный старт из локального снимка.</li><li><b>До / После:</b> разрозненные таблицы и чаты → один экран с уведомлениями, темпом и лимитами API.</li><li><b>Безопасность:</b> строгий CSP, zero secrets в Git и owner-only RLS на всех таблицах.</li></ul>
-</details>
-<div class="case-chips"><span>PWA</span><span>RLS</span><span>CSP</span></div>
+<div class="diagram layers" aria-hidden="true"><i></i><i></i><i></i></div>
+<h3>Два проекта в телефоне</h3>
+<p>Переключаюсь между Cars и AI, проверяю графики и даю агенту задачу на черновик сценария.</p>
+<details><summary>Как это устроено</summary><p>В личном кабинете у каждого канала свои черновики и очередь заданий. Агент получает тему, собирает структуру и отмечает, какие факты нужно уточнить. Я проверяю текст и выбираю кадры.</p><button data-example="shorts-script">Промпт для сценария</button></details>
 </article>
 <article class="case-card" data-case="remotion-pipeline">
-<small>03　/　REMOTION · 60 FPS</small>
-<h3>Кодовый монтаж и автопостинг</h3>
-<p>Сборка вертикальных роликов 4K/60 FPS в коде, программный рендер обложек 2× Retina и автоматическая публикация через 5 официальных API с проверкой кадров и лимитов.</p>
-<details class="case-more"><summary>Схема и результат</summary>
-<ul><li><b>Поток:</b> сценарий → сборка сцен в коде → проверка кадров → обложки 2× → 5 площадок.</li><li><b>До / После:</b> ручной монтаж каждого ролика → воспроизводимый шаблон с единым стилем и звуком.</li><li><b>Контроль:</b> каждый API изолирован, сбои и лимиты сразу видны в кабинете.</li></ul>
-</details>
-<div class="case-chips"><span>Remotion</span><span>Python</span><span>5 API</span></div>
+<div class="diagram frames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h3>Монтаж с помощью кода</h3>
+<p>Собираю сцены ролика в Remotion. Меняю текст и ритм в коде, а общая графика сохраняется от выпуска к выпуску.</p>
+<details><summary>Как это устроено</summary><p>Разбиваю сценарий на короткие сцены. С помощью ИИ подгоняю анимацию под речь, затем смотрю ключевые кадры и проверяю звук и читаемость титров на телефоне. Мастер собираю с частотой 60 кадров в секунду.</p><button data-example="video-precheck">Промпт для проверки</button></details>
 </article>
 </div>
-<div class="roi-box" id="roiCalc">
-  <div class="roi-head">
-    <div class="tag">Калькулятор окупаемости</div>
-    <h3>Сколько времени съедает рутина</h3>
-  </div>
-  <div class="roi-grid">
-    <div class="roi-controls">
-      <label><span>Рутина в неделю</span><output>10 ч/нед</output><input id="roiHours" type="range" min="2" max="40" step="1" value="10"></label>
-      <label><span>Стоимость часа</span><output>1 500 ₽/ч</output><input id="roiRate" type="range" min="500" max="8000" step="250" value="1500"></label>
-      <label><span>Доля автоматизации</span><output>60%</output><input id="roiPct" type="range" min="20" max="90" step="5" value="60"></label>
-    </div>
-    <div class="roi-results">
-      <div><span>Освободится в месяц</span><strong id="roiOutHours">26 ч</strong></div>
-      <div><span>Экономия в месяц</span><strong id="roiOutMonth" class="roi-accent">39 000 ₽</strong></div>
-      <div><span>Экономия в год</span><strong id="roiOutYear">468 000 ₽</strong></div>
-    </div>
-  </div>
-</div>
-<div class="actions cases-cta">
-<a class="primary" id="roiCta" href="https://t.me/celowwww">Обсудить автоматизацию</a>
-<a href="https://t.me/revaroai">Разборы в Telegram @revaroai</a>
-</div>
-</section>
-<section id="lab" class="split">
-<div><div class="tag">Лаборатория</div><h2>Собери первый экран</h2>
-<p>Выбери размер роя и темп. Затем запусти сборку и посмотри, как агенты создают заголовок, кнопки и объёмный узел.</p>
-<label>Агенты <output for="count">13</output><input id="count" type="range" min="4" max="13" value="13"></label>
-<label>Темп сборки <output for="speed">1×</output><input id="speed" type="range" min="0.5" max="2" step="0.1" value="1"></label>
-<div class="actions"><button class="primary" id="launch">Запустить сборку</button><button id="reset">Сбросить</button></div>
-</div><canvas tabindex="0" aria-label="Модель связей агентов. Вращайте мышью или клавиатурой"></canvas>
-</section>
-<section id="social" class="split"><div><div class="tag">Соцсети</div><h2>REVARO в сети</h2>
-<div class="cards">
-<a href="https://www.youtube.com/@revaroai"><img src="assets/youtube.svg" alt="" width="28" height="28" loading="lazy" decoding="async">YouTube <small>@revaroai</small></a>
-<a href="https://t.me/revaroai"><img src="assets/telegram.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Telegram <small>@revaroai</small></a>
-<a href="https://www.instagram.com/revaro.ai/"><img src="assets/instagram.svg" alt="" width="28" height="28" loading="lazy" decoding="async">Instagram <small>@revaro.ai</small></a>
-</div></div>
-<div class="orbits">
-<canvas tabindex="0" aria-label="Орбиты каналов. Вращайте мышью или клавиатурой"></canvas>
-<img class="core" src="assets/ai.jpg" alt="REVARO AI" width="100" height="100" loading="lazy" decoding="async">
 </div></section>
-<footer>
+<section class="wrap block" id="roiCalc">
+<div><p class="tag">Калькулятор</p><h2>Сколько времени<br>можно вернуть?</h2>
+<div class="roi-controls">
+<label><span>Рутина в неделю</span><output>10 ч/нед</output><input id="roiHours" type="range" min="2" max="40" step="1" value="10"></label>
+<label><span>Стоимость часа</span><output>1 500 ₽/ч</output><input id="roiRate" type="range" min="500" max="8000" step="250" value="1500"></label>
+<label><span>Доля автоматизации</span><output>60%</output><input id="roiPct" type="range" min="20" max="90" step="5" value="60"></label>
+</div></div>
+<div class="results">
+<span>Освободится в месяц</span><strong id="roiOutHours">26 ч</strong>
+<div>Стоимость времени в месяц<b id="roiOutMonth"></b></div>
+<div>За год<b id="roiOutYear"></b></div>
+<p>Оценка при 4,33 недели в месяце, без учёта затрат на внедрение и поддержку.</p>
+<a class="primary" id="roiCta" href="https://t.me/celowwww">Обсудить автоматизацию</a>
+</div></section>
+</main>
+<footer id="social"><div class="wrap">
 <div class="columns">
-<div><a class="brand" href="#top" aria-label="REVARO AI · Наверх"><i></i>REVARO <em>AI</em></a><p>Канал Никиты о нейросетях,
-дизайне и автоматизации.</p></div>
-<div><small>На сайте</small><a href="#about">О канале</a><a href="#prompts">Промпты</a><a href="#cases">Кейсы</a><a href="#lab">Лаборатория</a><a href="#social">Соцсети</a></div>
-<div><small>Проекты</small><a href="https://revaromedia.ru/">Портфолио Никиты</a><a href="https://cars.revaromedia.ru/">REVARO Cars</a></div>
+<div><a class="brand" href="#top"><img src="assets/monogram.svg" width="32" height="32" alt="">REVARO <b>AI</b></a><p>Я Никита. Пробую нейросети в&nbsp;деле и делюсь результатами в&nbsp;Telegram.</p></div>
+<div><small>Канал</small><a href="https://t.me/revaroai">Telegram</a><a href="https://www.youtube.com/@revaroai">YouTube</a><a href="https://www.instagram.com/revaro.ai/">Instagram</a></div>
+<div><small>Проекты</small><a href="https://revaromedia.ru/">Портфолио Никиты</a><a href="https://cars.revaromedia.ru/">REVARO CARS</a></div>
 <div><small>Связаться</small><a href="https://t.me/celowwww">@celowwww</a></div>
 </div>
-<div class="bottom">© 2026 REVARO AI <button id="motion">Остановить анимацию</button><a href="#top">Наверх</a></div>
-</footer>
-</main>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Закрыть">×</button></form><h3 id="title"></h3><div class="prompt-fields" id="promptFields"></div><p></p><div class="dialog-actions"><button class="primary" id="copy" aria-live="polite">Скопировать</button><button type="button" id="copyPromptLink" aria-live="polite">Ссылка на промпт</button><button type="button" id="resetPrompt" hidden>Сбросить поля</button></div><div class="dialog-note">Больше разборов и свежих шаблонов — <a href="https://t.me/revaroai">@revaroai</a></div></dialog>
+<div class="bottom">© 2026 REVARO AI <a href="#top">Наверх</a></div>
+</div></footer>
+<dialog id="editor" aria-labelledby="title">
+<div class="dialog-top"><span class="tag" id="kind">Промпт</span><button class="close" aria-label="Закрыть">×</button></div>
+<div class="editor-main" tabindex="0" role="region" aria-labelledby="title">
+<h3 id="title"></h3>
+<div id="recipeNote" hidden><img alt="" width="90" height="90"><p>Пример готовой сцены. При генерации по этому промпту детали могут отличаться.<a id="download" download>Скачать кадр · WebP</a></p></div>
+<div class="prompt-fields" id="promptFields"></div>
+<p id="preview"></p>
+<div class="note"><span id="fieldHint"></span><button type="button" id="resetPrompt" hidden>Сбросить поля</button></div>
+<input class="fallback" hidden readonly aria-label="Ссылка на промпт">
+</div>
+<div class="dialog-actions"><button class="primary" id="copy" aria-live="polite">Скопировать</button><button type="button" class="outline" id="copyPromptLink" aria-live="polite">Ссылка на промпт</button></div>
+<a class="follow" href="https://t.me/revaroai">Разборы в Telegram · @revaroai</a>
+</dialog>
+<dialog id="split" aria-labelledby="pair">
+<div class="dialog-top"><h3 id="pair">Сравнение материалов</h3><button class="icon" aria-label="2× · Увеличение" aria-pressed="false" id="detail">2×</button><button class="close" aria-label="Закрыть">×</button></div>
+<div class="viewer">
+<div class="plane"><img alt=""></div><div class="plane"><img alt=""></div>
+<div class="divider" aria-hidden="true"></div>
+<input id="wipe" aria-label="Граница сравнения" type="range" min="0" max="100" value="50">
+</div>
+<div class="which"><span></span><button class="outline" id="swap">Другая пара</button><span></span></div>
+<p class="hint" role="status">Передвигай границу по изображению</p>
+</dialog>
 </body></html>

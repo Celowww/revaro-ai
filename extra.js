@@ -41,11 +41,14 @@
     outMonth.textContent = `${fmt(savedMonthR)} ₽`;
     outYear.textContent = `${fmt(savedYearR)} ₽`;
 
-    const msg = `Привет! Посчитал на REVARO AI: сейчас уходит ${h} ч/нед на рутину (ставка ${fmt(r)} ₽/ч). При автоматизации ${p}% это ~${fmt(savedMonthR)} ₽/мес экономии. Хочу разобрать, что можно автоматизировать.`;
+    const msg = `Привет! Посчитал на REVARO AI: сейчас уходит ${h} ч/нед на рутину (ставка ${fmt(r)} ₽/ч). При автоматизации ${p}% хочу освободить около ${fmt(savedMonthH)} ч/мес. Хочу разобрать, что можно автоматизировать.`;
     if (cta) cta.href = 'https://t.me/celowwww?text=' + encodeURIComponent(msg);
   }
 
   for (const el of [hrsEl, rateEl, pctEl]) {
+    const paint = () => el.style.setProperty('--fill', ((el.value - el.min) * 100) / (el.max - el.min) + '%');
+    paint();
+    el.addEventListener('input', paint);
     el.addEventListener('input', () => {
       calc();
       if (!tracked) {
