@@ -9,6 +9,34 @@
   const endpoint = 'https://yzmmgttnmxmwmgezhmwl.supabase.co/rest/v1/site_events';
   const apikey = 'sb_publishable_r7W_TTnkfHTghoEUozq3Bw_uHYTqUry';
   const params = new URLSearchParams(location.search);
+  const sources = {yt:'youtube',ig:'instagram',th:'threads',tt:'tiktok',tg:'telegram'};
+  const invites = {
+  "yt": "https://t.me/+Uixt5eX4MnsyNzky",
+  "ig": "https://t.me/+4WVrkzYXXzAzY2Ji",
+  "tt": "https://t.me/+8yY9jtIUQRRkODEy",
+  "th": "https://t.me/+Pxiijzi46NI5YTIy",
+  "site": "https://t.me/+gAj60eh_2sJhMDQ6",
+  "web-yt": "https://t.me/+dcXtPWZGtshmNTFi",
+  "web-ig": "https://t.me/+0SxVAF3mhTE4MmJi",
+  "web-tt": "https://t.me/+3IpdHNtAMkNkN2I6",
+  "web-th": "https://t.me/+pwjQS3fKfzxmNTQy",
+  "web-tg": "https://t.me/+NrxNMn76Mw8xMzdi"
+};
+  const route = document.currentScript?.dataset.route;
+  if (route && Object.hasOwn(sources,route) && !document.currentScript.dataset.invite) {
+    const url = new URL('/',location.origin);
+    url.searchParams.set('utm_source',sources[route]);
+    url.searchParams.set('utm_medium',route==='tg'?'channel':'profile');
+    url.searchParams.set('utm_campaign',site+'_'+route);
+    if(site==='revaro-ai') url.hash='prompts';
+    location.replace(url.href);
+    return;
+  }
+  if (route) {
+    params.set('utm_source',sources[route]);
+    params.set('utm_medium','profile');
+    params.set('utm_campaign',site+'_'+route);
+  }
   const clean = (v, n) => (v || '').trim().slice(0, n) || null;
   const refHost = (() => {
     try {
@@ -16,6 +44,10 @@
       return r && r !== host ? r.slice(0, 120) : null;
     } catch { return null; }
   })();
+  const inferred = Object.values(sources).find(name =>
+    (refHost||'').split('.').includes(name)) || (refHost==='t.me'?'telegram':null);
+  const source = params.get('utm_source') || inferred;
+  const code = Object.keys(sources).find(k=>sources[k]===source);
   const device = innerWidth <= 820 ? 'mobile' : 'desktop';
   const pagePath = (location.pathname || '/').slice(0, 200);
 
@@ -26,7 +58,7 @@
       path: pagePath,
       target: clean(target, 120),
       ref_host: refHost,
-      utm_source: clean(params.get('utm_source'), 64),
+      utm_source: clean(source, 64),
       utm_medium: clean(params.get('utm_medium'), 64),
       utm_campaign: clean(params.get('utm_campaign'), 64),
       device
@@ -44,6 +76,16 @@
   }
 
   window.revaroTrack = send;
+  if(route && Object.hasOwn(invites,route)){
+    send('cta_click','channel:profile');
+    location.replace(invites[route]);
+    return;
+  }
+  if(params.get('utm_campaign')===site+'_'+code){
+    const url=new URL(location.href);
+    for(const k of ['utm_source','utm_medium','utm_campaign'])url.searchParams.delete(k);
+    history.replaceState(history.state,'',url);
+  }
   send('pageview', params.get('prompt') || null);
 
   document.addEventListener('click', (e) => {
@@ -51,8 +93,16 @@
     if (!link) return;
     const href = link.getAttribute('href') || '';
     if (/^https:\/\/t\.me\//i.test(href)) {
-      const target = href.replace(/^https:\/\/t\.me\//i, '').split('?')[0] || 'telegram';
-      send('cta_click', 'tg:' + target);
+      const url = new URL(href);
+      if (url.pathname.toLowerCase().replace(/\/$/,'') === '/revaroai') {
+        send('cta_click','channel:site');
+        link.href = invites['web-'+code] || invites.site;
+        setTimeout(()=>link.setAttribute('href',href),0);
+      } else if (url.pathname.toLowerCase()==='/celowwww') {
+        send('cta_click','contact');
+      } else {
+        send('cta_click','other');
+      }
     }
-  }, { passive: true });
+  }, {capture:true, passive:true});
 })();
