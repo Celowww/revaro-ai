@@ -2,8 +2,8 @@
 
 Авторский сайт проекта REVARO AI: как собирать сайты, монтировать ролики и передавать рутину ИИ-агентам на реальных задачах. Чистая статика без внешних зависимостей и трекеров.
 
-- **Живой сайт:** [celowww.github.io/revaro-ai](https://celowww.github.io/revaro-ai/)
-- **Связанные проекты:** [REVARO Cars](https://celowww.github.io/revaro/) · [Портфолио](https://celowww.github.io/portfolio/)
+- **Живой сайт:** [ai.revaromedia.ru](https://ai.revaromedia.ru/)
+- **Связанные проекты:** [REVARO Cars](https://cars.revaromedia.ru/) · [Портфолио](https://revaromedia.ru/)
 - **Соцсети:** [YouTube @revaroai](https://www.youtube.com/@revaroai) · [Telegram @revaroai](https://t.me/revaroai) · [Instagram @revaro.ai](https://www.instagram.com/revaro.ai/)
 - **Связаться:** [@celowwww](https://t.me/celowwww)
 - **Обновлено:** 25.12.2026
