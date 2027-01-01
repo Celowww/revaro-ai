@@ -19,7 +19,7 @@
   document.addEventListener('focusin', (e) => {
     if (!e.target.closest('nav')) menu(false);
   });
-  const nav = [...links.querySelectorAll('a')];
+  const nav = [...links.querySelectorAll('a[href^="#"]')];
   const sections = nav.map((a) => $(a.hash.slice(1)));
   function scroll() {
     $('bar').classList.toggle('raised', scrollY > 24);

@@ -162,6 +162,9 @@ nav {
   height: 100%;
   position: relative;
 }
+.links a.autoLab {
+  color: #9ebbff;
+}
 .links a[aria-current],
 .links a:hover {
   color: white;
@@ -589,12 +592,12 @@ h3 {
   letter-spacing: -0.025em;
   line-height: 1.28;
 }
-.open:after {
+.cards .open:after {
   content: '';
   position: absolute;
   inset: 0;
 }
-.open:hover {
+.cards .open:hover {
   color: #adcaff;
 }
 .cards p,
@@ -1097,7 +1100,7 @@ mark.filled {
     gap: 5vw;
   }
 }
-@media (max-width: 890px) {
+@media (max-width: 985px) {
   .links {
     display: none;
     position: absolute;
@@ -1112,6 +1115,8 @@ mark.filled {
   }
   .links.open {
     display: block;
+    max-height: calc(100dvh - var(--bar) - 8px);
+    overflow-y: auto;
   }
   .links a {
     height: 52px;
